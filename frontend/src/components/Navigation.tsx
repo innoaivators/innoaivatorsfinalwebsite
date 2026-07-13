@@ -24,11 +24,25 @@ export function Navigation() {
   const location = useLocation();
 
   useEffect(() => {
+    let rafId: number | null = null;
+    let lastScrolled = false;
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        const scrolled = window.scrollY > 20;
+        if (scrolled !== lastScrolled) {
+          lastScrolled = scrolled;
+          setIsScrolled(scrolled);
+        }
+        rafId = null;
+      });
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const services: ServiceLink[] = SERVICE_LINKS;

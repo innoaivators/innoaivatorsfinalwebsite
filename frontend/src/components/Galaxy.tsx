@@ -14,7 +14,7 @@ void main() {
 `;
 
 const fragmentShader = `
-precision highp float;
+precision mediump float;
 
 uniform float uTime;
 uniform vec3 uResolution;
@@ -37,7 +37,7 @@ uniform bool uTransparent;
 
 varying vec2 vUv;
 
-#define NUM_LAYER 4.0
+#define NUM_LAYER 2.0
 #define STAR_COLOR_CUTOFF 0.2
 #define MAT45 mat2(0.7071, -0.7071, 0.7071, 0.7071)
 #define PERIOD 3.0
@@ -212,12 +212,22 @@ export default function Galaxy({
   const smoothMousePos = useRef({ x: 0.5, y: 0.5 });
   const targetMouseActive = useRef(0.0);
   const smoothMouseActive = useRef(0.0);
+  const isVisibleRef = useRef(true);
 
   useEffect(() => {
     if (!ctnDom.current) return;
     const ctn = ctnDom.current;
     const prevPointerEvents = ctn.style.pointerEvents;
     ctn.style.pointerEvents = 'none';
+
+    // Track visibility to pause rendering when off-screen
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0 }
+    );
+    visibilityObserver.observe(ctn);
 
     const renderer = new Renderer({
       alpha: transparent,
@@ -235,8 +245,10 @@ export default function Galaxy({
 
     const geometry = new Triangle(gl);
 
-    const scale = 1;
+    const scale = 0.5;
     renderer.setSize(ctn.offsetWidth * scale, ctn.offsetHeight * scale);
+    gl.canvas.style.width = '100%';
+    gl.canvas.style.height = '100%';
 
     const program = new Program(gl, {
       vertex: vertexShader,
@@ -268,7 +280,7 @@ export default function Galaxy({
     });
 
     function resize() {
-      const scale = 1;
+      const scale = 0.5;
       renderer.setSize(ctn.offsetWidth * scale, ctn.offsetHeight * scale);
       program.uniforms.uResolution.value = new Color(
         gl.canvas.width,
@@ -283,6 +295,10 @@ export default function Galaxy({
 
     function update(t: number) {
       animateId = requestAnimationFrame(update);
+
+      // Skip rendering when off-screen to save GPU cycles
+      if (!isVisibleRef.current) return;
+
       if (!disableAnimation) {
         program.uniforms.uTime.value = t * 0.001;
         program.uniforms.uStarSpeed.value = (t * 0.001 * starSpeed) / 10.0;
@@ -336,6 +352,7 @@ export default function Galaxy({
     }
 
     return () => {
+      visibilityObserver.disconnect();
       cancelAnimationFrame(animateId);
       window.removeEventListener('resize', resize);
       if (mouseInteraction) {

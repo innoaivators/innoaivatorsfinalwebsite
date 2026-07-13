@@ -42,7 +42,7 @@ export function ServicesSection() {
                     </SwiperSlide>
                 </Swiper>
             </div>
-            <div className="absolute inset-0 bg-black bg-opacity-80 backdrop-blur-sm"></div>
+            <div className="absolute inset-0 bg-black/90"></div>
             <div className="max-w-7xl mx-auto relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}

@@ -90,8 +90,8 @@ export function Contact() {
     {
       icon: MailIcon,
       title: 'Email Us',
-      value: 'innoaivation@gmail.com',
-      link: 'mailto:innoaivation@gmail.com',
+      value: 'business@innoaivators.com',
+      link: 'mailto:business@innoaivators.com',
       color: 'text-blue-400',
       bg: 'bg-blue-500/10'
     },

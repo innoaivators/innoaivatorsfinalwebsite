@@ -17,6 +17,8 @@ export function WhyChooseUsSection() {
                 style={{
                     scale: whyChooseUsScale,
                     opacity: whyChooseUsOpacity,
+                    willChange: 'transform, opacity',
+                    transform: 'translateZ(0)',
                 }}
                 className="bg-black py-20 px-4 sm:px-6 lg:px-8"
             >

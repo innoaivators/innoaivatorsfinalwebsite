@@ -25,7 +25,7 @@ async function testEmail() {
         console.log('Sending test email...');
         const info = await transporter.sendMail({
             from: process.env.EMAIL_USER,
-            to: 'innoaivation@gmail.com', // Sending to self/admin
+            to: 'business@innoaivators.com', // Sending to self/admin
             subject: 'Test Email from Debug Script',
             text: 'If you receive this, the email configuration is working correctly.',
         });
