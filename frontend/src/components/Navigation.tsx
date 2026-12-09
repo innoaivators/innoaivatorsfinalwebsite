@@ -18,7 +18,6 @@ export function Navigation() {
 
   // Hide on scroll down, reveal on scroll up
   useEffect(() => {
-<<<<<<< HEAD
     let last = window.scrollY;
     let raf = 0;
     const update = () => {
@@ -37,26 +36,6 @@ export function Navigation() {
     return () => {
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
-=======
-    let rafId: number | null = null;
-    let lastScrolled = false;
-
-    const handleScroll = () => {
-      if (rafId !== null) return;
-      rafId = requestAnimationFrame(() => {
-        const scrolled = window.scrollY > 20;
-        if (scrolled !== lastScrolled) {
-          lastScrolled = scrolled;
-          setIsScrolled(scrolled);
-        }
-        rafId = null;
-      });
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (rafId !== null) cancelAnimationFrame(rafId);
->>>>>>> 9dc528af93b2f6fb78a574eaf867a69cd25478d0
     };
   }, []);
 
@@ -246,7 +225,7 @@ export function Navigation() {
                 </div>
                 <div>
                   <p className="label mb-2">follow</p>
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap gap-x-4 gap-y-2">
                     {SOCIAL_LINKS.map((s) => (
                       <a key={s.name} href={s.href} target="_blank" rel="noreferrer" className="link-draw">
                         {s.name}

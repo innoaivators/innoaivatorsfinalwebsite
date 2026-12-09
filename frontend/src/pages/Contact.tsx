@@ -94,8 +94,7 @@ export function Contact() {
     }
   };
 
-<<<<<<< HEAD
-  const set = (key: keyof typeof formState) =>
+  const set =(key: keyof typeof formState) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setFormState({ ...formState, [key]: e.target.value });
 
@@ -103,33 +102,6 @@ export function Contact() {
     { label: 'write', value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
     { label: 'call', value: CONTACT_INFO.phones[0], href: `tel:${CONTACT_INFO.phones[0].replace(/\s/g, '')}` },
     { label: 'call', value: CONTACT_INFO.phones[1], href: `tel:${CONTACT_INFO.phones[1].replace(/\s/g, '')}` },
-=======
-  const contactInfo = [
-    {
-      icon: MailIcon,
-      title: 'Email Us',
-      value: 'business@innoaivators.com',
-      link: 'mailto:business@innoaivators.com',
-      color: 'text-blue-400',
-      bg: 'bg-blue-500/10'
-    },
-    {
-      icon: PhoneIcon,
-      title: 'Call Us',
-      value: '+91 90877 86231 / +91 95664 65970',
-      link: 'tel:+919087786231',
-      color: 'text-purple-400',
-      bg: 'bg-purple-500/10'
-    },
-    {
-      icon: MapPinIcon,
-      title: 'Visit Us',
-      value: 'Near Thanku Bakery, Thiruparankundram Rd, pallivasal complex, Madurai, Tamil Nadu 625011',
-      link: '#',
-      color: 'text-emerald-400',
-      bg: 'bg-emerald-500/10'
-    }
->>>>>>> 9dc528af93b2f6fb78a574eaf867a69cd25478d0
   ];
 
   return (

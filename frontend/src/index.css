@@ -4,7 +4,6 @@
 @import 'tailwindcss/utilities';
 /* DO NOT DELETE THESE TAILWIND IMPORTS, OTHERWISE THE STYLING WILL NOT RENDER AT ALL */
 
-<<<<<<< HEAD
 /* ------------------------------------------------------------------ */
 /* Brand themes — colours lifted from the logo                        */
 /*   red figure  #E02424 · black screen #0D0D0D · white ground         */
@@ -162,26 +161,6 @@ html.has-custom-cursor * {
 /* ------------------------------------------------------------------ */
 /* Legacy utilities (kept for any markup still referencing them)      */
 /* ------------------------------------------------------------------ */
-=======
-/* Smooth scrolling & GPU performance */
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: none;
-}
-
-/* GPU-promote scrolling containers */
-.transform-gpu {
-  transform: translateZ(0);
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-/* Glassmorphism Utilities */
->>>>>>> 9dc528af93b2f6fb78a574eaf867a69cd25478d0
 .glass-panel {
   background: rgb(var(--fg) / 0.03);
   border: 1px solid rgb(var(--fg) / 0.1);
