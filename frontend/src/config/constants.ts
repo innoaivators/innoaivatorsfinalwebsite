@@ -132,10 +132,17 @@ export const TESTIMONIALS_DATA = [
 ];
 
 export const STATS_DATA = [
+<<<<<<< HEAD
     { value: 50, suffix: '+', label: 'Projects Completed', duration: 2 },
     { value: 20, suffix: '+', label: 'Happy Clients', duration: 2.2 },
     { value: 10, suffix: '+', label: 'Team Members', duration: 2.4 },
     { value: 99, suffix: '%', label: 'Client Satisfaction', duration: 2.6 }
+=======
+    { value: 100, suffix: '+', label: 'Projects Completed', duration: 2 },
+    { value: 100, suffix: '+', label: 'Happy Clients', duration: 2.2 },
+    { value: 20, suffix: '+', label: 'Team Members', duration: 2.4 },
+    { value: 100, suffix: '%', label: 'Client Satisfaction', duration: 2.6 }
+>>>>>>> 9dc528af93b2f6fb78a574eaf867a69cd25478d0
 ];
 
 export const WHAT_WE_DO_DATA = [

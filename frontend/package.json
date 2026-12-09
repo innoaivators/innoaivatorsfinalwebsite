@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npx vite",
-    "dev:all": "concurrently \"npm run dev\" \"node backend/server.js\"",
+    "dev:all": "concurrently \"npm run dev\" \"node ../backend/server.js\"",
     "build": "npx vite build",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "preview": "npx vite preview"

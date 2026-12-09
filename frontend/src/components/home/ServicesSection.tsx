@@ -101,6 +101,7 @@ export function ServicesSection() {
               ))}
               <p className="mt-3 w-full text-sm text-muted md:hidden">{service.description}</p>
             </div>
+<<<<<<< HEAD
             <span className="relative col-span-1 hidden justify-self-end md:block">
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-fg/20 transition-all duration-500 group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
                 <ArrowUpRight className="h-5 w-5" />
@@ -136,6 +137,52 @@ export function ServicesSection() {
               <div className="absolute bottom-3 left-3 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-on-accent">
                 {String((active ?? lastActiveRef.current) + 1).padStart(2, '0')} / {String(SERVICES_DATA.length).padStart(2, '0')}
               </div>
+=======
+            <div className="absolute inset-0 bg-black/90"></div>
+            <div className="max-w-7xl mx-auto relative z-10">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center mb-16"
+                >
+                    <h2 className="text-4xl md:text-5xl font-bold text-secondary-silver mb-4">
+                        Our Services
+                    </h2>
+                    <p className="text-xl text-gray-200 max-w-2xl mx-auto">
+                        Comprehensive digital solutions tailored to your unique business
+                        needs
+                    </p>
+                </motion.div>
+                <Swiper
+                    effect={'coverflow'}
+                    grabCursor={true}
+                    centeredSlides={true}
+                    slidesPerView={isLg ? 3 : 1}
+                    loop={true}
+                    coverflowEffect={{
+                        rotate: 30,
+                        stretch: 0,
+                        depth: 200,
+                        modifier: 1,
+                        slideShadows: true,
+                    }}
+                    pagination={{ clickable: true }}
+                    navigation={true}
+                    modules={[EffectCoverflow, Pagination, SwiperNavigation, Autoplay]}
+                    autoplay={{
+                        delay: 2000,
+                        disableOnInteraction: false,
+                    }}
+                    className="mySwiper"
+                >
+                    {SERVICES_DATA.map((service, index) => (
+                        <SwiperSlide key={index}>
+                            <ServiceCard {...service} />
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+>>>>>>> 9dc528af93b2f6fb78a574eaf867a69cd25478d0
             </div>
           </motion.div>
         </motion.div>
