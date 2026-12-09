@@ -6,7 +6,6 @@ import { ArrowUpRight, RocketIcon, TargetIcon, TrophyIcon, UsersIcon } from 'luc
 import { SEO } from '../components/SEO';
 import { FadeUp, LineReveal, SectionLabel } from '../components/ui/Reveal';
 import { BrandText, LogoMark } from '../components/ui/Brand';
-import { Figure } from '../components/ui/Monitor';
 import { Marquee } from '../components/ui/Marquee';
 
 const EASE = [0.7, 0, 0.2, 1] as const;
@@ -39,15 +38,6 @@ const JOURNEY = [
     title: 'the next chapter',
     text: 'AI agents, automation and connected products — building the intelligent systems that the next generation of businesses will run on.',
   },
-];
-
-const TEAM = [
-  { name: 'Abdur', role: 'Founder · Gen AI Specialist · IoT Developer' },
-  { name: 'Afsal', role: 'Co-founder · CEO' },
-  { name: 'Allen', role: 'Co-founder · MD' },
-  { name: 'Mafaz', role: 'Co-founder · AI Specialist & Prompt Engineer' },
-  { name: 'Safiq', role: 'Co-founder · Creative Designer & Developer' },
-  { name: 'Vigneshwaran', role: 'Co-founder · Senior Developer' },
 ];
 
 export function About() {
@@ -173,51 +163,9 @@ export function About() {
         </div>
       </section>
 
-      {/* ---------------- Team ---------------- */}
-      <section className="px-5 py-28 md:px-10 md:py-36">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <SectionLabel index="04">the humans</SectionLabel>
-            <LineReveal
-              className="display mt-6 text-6xl md:text-8xl"
-              lines={['the people', <span key="b" className="accent-serif text-accent">at the machine.</span>]}
-            />
-          </div>
-          <p className="max-w-sm text-muted">
-            Engineers, designers and strategists — the red figure in our logo, many times over.
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {TEAM.map((m, i) => (
-            <FadeUp key={m.name} delay={(i % 3) * 0.08} className="h-full">
-              <article
-                data-cursor="hello"
-                className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-fg/15 bg-white/60 p-6 transition-colors duration-500 hover:border-accent md:p-8"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="label text-accent">{String(i + 1).padStart(2, '0')}</span>
-                  <Figure className="h-10 w-auto transition-transform duration-500 group-hover:scale-110" />
-                </div>
-
-                <div className="mt-10">
-                  <h3 className="display text-4xl tracking-[-0.04em] transition-colors duration-300 group-hover:text-accent md:text-5xl">
-                    {m.name.toLowerCase()}
-                    <span className="text-accent">.</span>
-                  </h3>
-                  <p className="label mt-3 leading-relaxed">{m.role}</p>
-                </div>
-
-                <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" />
-              </article>
-            </FadeUp>
-          ))}
-        </div>
-      </section>
-
       {/* ---------------- Join ---------------- */}
       <section className="theme-red relative overflow-hidden px-5 py-28 md:px-10 md:py-36">
-        <SectionLabel index="05">careers</SectionLabel>
+        <SectionLabel index="04">careers</SectionLabel>
         <LineReveal
           className="display mt-8 text-[14vw] md:text-[9vw]"
           lines={['join our', <span key="b" className="accent-serif text-ink">journey.</span>]}
