@@ -47,7 +47,7 @@ app.post('/api/send-email', async (req, res) => {
     const {
         name, email, countryCode, phone, subject, areaOfInterest,
         companyName, role, yearStarted, interestedArea,
-        yearsOfExperience, previousCompany, message
+        yearsOfExperience, previousCompany, college, degreeYear, portfolio, message
     } = req.body;
 
     console.log('Received form data:', JSON.stringify(req.body, null, 2));
@@ -80,6 +80,11 @@ app.post('/api/send-email', async (req, res) => {
             details += `Interested Area: ${interestedArea}\n`;
             details += `Experience: ${yearsOfExperience}\n`;
             if (previousCompany) details += `Previous Company: ${previousCompany}\n`;
+        } else if (subject === 'College Internship' && (!message || !message.includes('[College Internship Lead]'))) {
+            if (interestedArea) details += `Track: ${interestedArea}\n`;
+            if (college) details += `College: ${college}\n`;
+            if (degreeYear) details += `Degree & Year: ${degreeYear}\n`;
+            if (portfolio) details += `Portfolio / GitHub: ${portfolio}\n`;
         }
 
         // Email content

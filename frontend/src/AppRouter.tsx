@@ -16,8 +16,8 @@ const Contact = React.lazy(() => import('./pages/Contact').then(module => ({ def
 
 // Loading component
 const PageLoader = () => (
-  <div className="min-h-screen bg-[#050205] flex items-center justify-center">
-    <div className="w-16 h-16 border-4 border-violet-500/30 border-t-violet-500 rounded-full animate-spin"></div>
+  <div className="min-h-screen bg-paper flex items-center justify-center">
+    <span className="h-3 w-3 rounded-full bg-signal animate-blink" />
   </div>
 );
 

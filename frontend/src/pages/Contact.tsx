@@ -1,15 +1,23 @@
 import React, { useState } from 'react';
-
-import {
-  MailIcon, PhoneIcon, MapPinIcon, SendIcon, Check
-} from 'lucide-react';
+import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-
-import { BorderBeam } from '../components/BorderBeam';
 import { SEO } from '../components/SEO';
+import { LineReveal } from '../components/ui/Reveal';
+import { LiveClock } from '../components/ui/LiveClock';
+import { Figure, Monitor } from '../components/ui/Monitor';
+import { CONTACT_INFO } from '../config/constants';
 
-import backgroundVideo from '../assets/videos/Sin_Side_Studios.mp4';
+const EASE = [0.7, 0, 0.2, 1] as const;
+
+const SUBJECTS = ['General Inquiry', 'Start a Project', 'Partnership', 'Careers'];
+
+const COUNTRY_CODES = [
+  ['+91', '🇮🇳'], ['+1', '🇺🇸'], ['+44', '🇬🇧'], ['+61', '🇦🇺'], ['+81', '🇯🇵'], ['+86', '🇨🇳'],
+  ['+33', '🇫🇷'], ['+49', '🇩🇪'], ['+7', '🇷🇺'], ['+55', '🇧🇷'], ['+27', '🇿🇦'], ['+82', '🇰🇷'],
+  ['+65', '🇸🇬'], ['+971', '🇦🇪'], ['+966', '🇸🇦'], ['+60', '🇲🇾'], ['+62', '🇮🇩'], ['+63', '🇵🇭'],
+  ['+66', '🇹🇭'], ['+84', '🇻🇳'], ['+92', '🇵🇰'], ['+880', '🇧🇩'], ['+94', '🇱🇰'], ['+977', '🇳🇵'],
+];
 
 export function Contact() {
   const [formState, setFormState] = useState({
@@ -55,7 +63,7 @@ export function Contact() {
         setStatus('success');
 
         // Optional: log success data in background
-        response.json().then(data => console.log('Email delivery initiated:', data)).catch(() => { });
+        response.json().then(data => console.log('Email delivery initiated:', data)).catch(() => undefined);
 
         setFormState({
           name: '',
@@ -86,520 +94,388 @@ export function Contact() {
     }
   };
 
-  const contactInfo = [
-    {
-      icon: MailIcon,
-      title: 'Email Us',
-      value: 'innoaivation@gmail.com',
-      link: 'mailto:innoaivation@gmail.com',
-      color: 'text-blue-400',
-      bg: 'bg-blue-500/10'
-    },
-    {
-      icon: PhoneIcon,
-      title: 'Call Us',
-      value: '+91 90877 86231 / +91 95664 65970',
-      link: 'tel:+919087786231',
-      color: 'text-purple-400',
-      bg: 'bg-purple-500/10'
-    },
-    {
-      icon: MapPinIcon,
-      title: 'Visit Us',
-      value: 'Near Thanku Bakery, Thiruparankundram Rd, pallivasal complex, Madurai, Tamil Nadu 625011',
-      link: '#',
-      color: 'text-emerald-400',
-      bg: 'bg-emerald-500/10'
-    }
+  const set = (key: keyof typeof formState) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+      setFormState({ ...formState, [key]: e.target.value });
+
+  const contactRows = [
+    { label: 'write', value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
+    { label: 'call', value: CONTACT_INFO.phones[0], href: `tel:${CONTACT_INFO.phones[0].replace(/\s/g, '')}` },
+    { label: 'call', value: CONTACT_INFO.phones[1], href: `tel:${CONTACT_INFO.phones[1].replace(/\s/g, '')}` },
   ];
 
   return (
-    <div className="relative w-full min-h-screen bg-[#050510] text-gray-200 font-sans selection:bg-purple-500/30 overflow-x-hidden">
+    <div>
       <SEO
         title="Contact Us"
         description="Connect with the engineering team at InnoAivators. Let's discuss your next breakthrough in AI, web, or mobile technology. Our 24/7 global support is here to help."
         canonical="https://innoaivators.com/contact"
       />
-      {/* Video Background */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="none"
-        className="fixed inset-0 w-full h-full object-cover z-0 opacity-30 pointer-events-none"
-      >
-        <source src={backgroundVideo} type="video/mp4" />
-      </video>
 
-      {/* --- HERO SECTION --- */}
-      <section className="relative pt-32 pb-20 px-6 overflow-hidden min-h-[50vh] flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
-        </div>
+      {/* ---------------- Hero ---------------- */}
+      <section className="px-5 pb-12 pt-32 md:px-10 md:pt-40">
+        <motion.div
+          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-fg/15 pb-4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+        >
+          <span className="label text-fg">(contact) — say hello</span>
+          <span className="label flex items-center gap-2 text-fg">
+            <span className="h-1.5 w-1.5 animate-blink rounded-full bg-accent" /> 24/7 global support
+          </span>
+        </motion.div>
+        <LineReveal
+          as="h1"
+          immediate
+          delay={0.15}
+          className="display text-[16vw] md:text-[11vw]"
+          lines={[
+            "let's build",
+            <span key="b" className="block md:pl-[10vw]">
+              the <span className="accent-serif text-accent">impossible.</span>
+            </span>,
+          ]}
+        />
+      </section>
 
-        <div className="container mx-auto px-6 relative z-10 text-center">
+      {/* ---------------- Info + Form ---------------- */}
+      <section className="px-5 pb-28 md:px-10 md:pb-36">
+        <div className="grid gap-16 lg:grid-cols-12">
+          {/* Info */}
+          <motion.aside
+            className="lg:col-span-5"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.9, ease: EASE }}
+          >
+            <div className="lg:sticky lg:top-28">
+              <p className="max-w-md text-xl leading-snug text-fg/80">
+                Whether you have a groundbreaking idea or need to modernize your legacy infrastructure, our engineers are
+                ready to deploy.
+              </p>
+
+              <ul className="mt-10 border-t border-fg/15">
+                {contactRows.map((r) => (
+                  <li key={r.value} className="border-b border-fg/15">
+                    <a href={r.href} className="group flex items-center justify-between gap-4 py-5">
+                      <span>
+                        <span className="label block">{r.label}</span>
+                        <span className="mt-1 block break-all text-2xl font-medium tracking-[-0.03em] transition-colors group-hover:text-accent md:text-3xl">
+                          {r.value}
+                        </span>
+                      </span>
+                      <ArrowRight className="h-6 w-6 shrink-0 -rotate-45 transition-transform duration-500 group-hover:rotate-0 group-hover:text-accent" />
+                    </a>
+                  </li>
+                ))}
+                <li className="border-b border-fg/15 py-5">
+                  <span className="label block">visit</span>
+                  <span className="mt-1 block text-lg leading-snug">{CONTACT_INFO.address}</span>
+                  <span className="label mt-2 block">{CONTACT_INFO.coords}</span>
+                </li>
+              </ul>
+
+              <div className="mt-8 flex items-center gap-4 rounded-2xl bg-fg/5 p-5">
+                <Figure className="h-14 w-auto shrink-0" />
+                <p className="text-sm text-muted">
+                  It&apos;s <LiveClock className="font-medium text-fg" /> in Madurai. Someone from the team will pick up your
+                  message.
+                </p>
+              </div>
+            </div>
+          </motion.aside>
+
+          {/* Form — on the logo's screen */}
           <motion.div
+            className="lg:col-span-7"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ delay: 0.6, duration: 1, ease: EASE }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-purple-300 text-xs font-bold tracking-widest uppercase backdrop-blur-md mb-8">
-              <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse shadow-[0_0_10px_#a855f7]" />
-              24/7 Global Support
-            </div>
+            <div className="rounded-[28px] border-[6px] border-ink bg-white p-6 text-ink shadow-[14px_14px_0_0_#0D0D0D] md:border-[8px] md:p-10">
+              <div className="mb-8 flex items-center gap-2" aria-hidden>
+                <span className="h-2.5 w-2.5 rounded-full bg-signal" />
+                <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+                <span className="ml-auto font-mono text-[11px] uppercase tracking-[0.18em] text-ink/40">new-message.txt</span>
+              </div>
 
-            <h1 className="text-3xl min-[375px]:text-4xl md:text-8xl font-bold leading-tight text-white mb-6">
-              Let's Build the <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-glow">Impossible.</span>
-            </h1>
+              <form onSubmit={handleSubmit} className="space-y-8">
+                {/* Subject pills */}
+                <fieldset>
+                  <legend className="field-label mb-3">i&apos;m reaching out about</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {SUBJECTS.map((s) => {
+                      const active = formState.subject === s;
+                      return (
+                        <label
+                          key={s}
+                          className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                            active ? 'border-signal bg-signal text-white' : 'border-fg/20 hover:border-fg'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="subject"
+                            value={s}
+                            checked={active}
+                            onChange={set('subject')}
+                            className="sr-only"
+                          />
+                          {s.toLowerCase()}
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                <div className="grid gap-8 md:grid-cols-2">
+                  <Field label="your name">
+                    <input type="text" name="name" value={formState.name} onChange={set('name')} className="field" placeholder="John Doe" required />
+                  </Field>
+                  <Field label="email">
+                    <input type="email" name="email" value={formState.email} onChange={set('email')} className="field" placeholder="john@example.com" required />
+                  </Field>
+                </div>
+
+                <AnimatePresence initial={false}>
+                  {formState.subject === 'Start a Project' && (
+                    <Reveal key="project">
+                      <Field label="area of interest">
+                        <Select name="areaOfInterest" value={formState.areaOfInterest} onChange={set('areaOfInterest')} required>
+                          <option value="">Select a service...</option>
+                          <option value="Web Development">Web Development</option>
+                          <option value="App Development">App Development</option>
+                          <option value="IoT Development">IoT Development</option>
+                          <option value="AI Automations">AI Automations</option>
+                          <option value="Digital Marketing">Digital Marketing</option>
+                        </Select>
+                      </Field>
+                    </Reveal>
+                  )}
+
+                  {formState.subject === 'Partnership' && (
+                    <Reveal key="partner">
+                      <div className="grid gap-8 md:grid-cols-2">
+                        <Field label="company name">
+                          <input type="text" name="companyName" value={formState.companyName} onChange={set('companyName')} className="field" placeholder="Your Company Name" required />
+                        </Field>
+                        <Field label="your role in company">
+                          <input type="text" name="role" value={formState.role} onChange={set('role')} className="field" placeholder="e.g., CEO, Founder" required />
+                        </Field>
+                        <Field label="year company started">
+                          <input
+                            type="number"
+                            name="yearStarted"
+                            value={formState.yearStarted}
+                            onChange={set('yearStarted')}
+                            className="field"
+                            placeholder="e.g., 2020"
+                            min="1900"
+                            max={new Date().getFullYear()}
+                            required
+                          />
+                        </Field>
+                      </div>
+                    </Reveal>
+                  )}
+
+                  {formState.subject === 'Careers' && (
+                    <Reveal key="careers">
+                      <div className="grid gap-8 md:grid-cols-2">
+                        <Field label="area of work looking for">
+                          <Select name="interestedArea" value={formState.interestedArea} onChange={set('interestedArea')} required>
+                            <option value="">Select area of work...</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="App Development">App Development</option>
+                            <option value="IoT Development">IoT Development</option>
+                            <option value="AI/ML Engineering">AI/ML Engineering</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="Project Management">Project Management</option>
+                            <option value="Business Development">Business Development</option>
+                            <option value="Other">Other</option>
+                          </Select>
+                        </Field>
+                        <Field label="years of experience">
+                          <Select name="yearsOfExperience" value={formState.yearsOfExperience} onChange={set('yearsOfExperience')} required>
+                            <option value="">Select experience...</option>
+                            <option value="6 months">6 months</option>
+                            <option value="0-1 year">0-1 year</option>
+                            <option value="1-2 years">1-2 years</option>
+                            <option value="2-3 years">2-3 years</option>
+                            <option value="Above 3 years">Above 3 years</option>
+                          </Select>
+                        </Field>
+                        {(formState.yearsOfExperience === '1-2 years' ||
+                          formState.yearsOfExperience === '2-3 years' ||
+                          formState.yearsOfExperience === 'Above 3 years') && (
+                          <Field label="your previous company">
+                            <input type="text" name="previousCompany" value={formState.previousCompany} onChange={set('previousCompany')} className="field" placeholder="Your most recent company" required />
+                          </Field>
+                        )}
+                      </div>
+                    </Reveal>
+                  )}
+                </AnimatePresence>
+
+                <Field label="phone number">
+                  <div className="flex gap-4">
+                    <div className="relative w-28 shrink-0">
+                      <select name="countryCode" value={formState.countryCode} onChange={set('countryCode')} className="field appearance-none pr-6">
+                        {COUNTRY_CODES.map(([code, flag]) => (
+                          <option key={code} value={code}>
+                            {flag} {code}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                    </div>
+                    <input type="tel" name="phone" value={formState.phone} onChange={set('phone')} className="field" placeholder="98765 43210" required />
+                  </div>
+                </Field>
+
+                <Field label="message">
+                  <textarea rows={4} name="message" value={formState.message} onChange={set('message')} className="field resize-none" placeholder="Tell us about your project..." />
+                </Field>
+
+                <button
+                  type="submit"
+                  disabled={status === 'loading'}
+                  data-cursor="send"
+                  className={`group flex w-full items-center justify-between rounded-full px-7 py-5 text-lg font-medium text-white transition-colors ${
+                    status === 'success' ? 'bg-ink' : status === 'error' ? 'bg-ink' : 'bg-signal hover:bg-ink'
+                  }`}
+                >
+                  {status === 'loading' ? (
+                    <span className="animate-pulse">sending…</span>
+                  ) : status === 'success' ? (
+                    <span className="flex items-center gap-2">
+                      <Check className="h-5 w-5" strokeWidth={3} /> message sent!
+                    </span>
+                  ) : status === 'error' ? (
+                    <span className="text-left text-sm">{errorMessage || 'Failed to send. Try again.'}</span>
+                  ) : (
+                    <span>send message</span>
+                  )}
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:rotate-[-45deg]">
+                    <ArrowRight className="h-5 w-5" />
+                  </span>
+                </button>
+              </form>
+            </div>
+            {/* keyboard under the screen, like the logo */}
+            <div className="mx-auto mt-4 w-[70%] -skew-x-[30deg] space-y-1.5" aria-hidden>
+              {[0, 1].map((r) => (
+                <div key={r} className="flex gap-1.5" style={{ paddingLeft: `${r * 6}%` }}>
+                  {Array.from({ length: 12 - r }).map((_, k) => (
+                    <span key={k} className="h-2 flex-1 rounded-sm bg-ink" />
+                  ))}
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* --- FORM SECTION --- */}
-      <section className="pb-16 md:pb-32 px-3 md:px-6 relative z-10 flex flex-col items-center">
-        <div className="w-full max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start justify-center">
-
-            {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="space-y-16 w-full max-w-xl mx-auto lg:mx-0"
-            >
-              <h2 className="text-lg min-[375px]:text-xl md:text-3xl font-bold text-white leading-tight">
-                Get in <br className="min-[375px]:block hidden" /> touch
-              </h2>
-              <p className="text-gray-400 text-base md:text-lg leading-relaxed">
-                Whether you have a groundbreaking idea or need to modernize your legacy infrastructure, our engineers are ready to deploy.
-              </p>
-
-              <div className="space-y-6">
-                {contactInfo.map((item) => (
-                  <motion.a
-                    key={item.title}
-                    href={item.link}
-                    whileHover={{ scale: 1.02 }}
-                    className={`flex flex-col items-start min-[375px]:flex-row min-[375px]:items-center gap-3 md:gap-6 p-4 md:p-6 rounded-2xl border border-white/5 glass-panel hover:bg-white/5 transition-all group`}
-                  >
-                    <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl ${item.bg} flex items-center justify-center shrink-0`}>
-                      <item.icon className={`w-5 h-5 md:w-6 md:h-6 ${item.color}`} />
-                    </div>
-                    <div>
-                      <div className="text-[10px] md:text-sm text-gray-500 uppercase font-bold tracking-wider mb-0.5 md:mb-1">{item.title}</div>
-                      <div className="text-base md:text-xl text-white font-bold group-hover:text-purple-300 transition-colors break-all md:break-normal">{item.value}</div>
-                    </div>
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="relative w-full max-w-xl mx-auto lg:mx-0"
-            >
-              <div className="relative p-4 md:p-10 rounded-[2rem] bg-[#0A0A12] border border-white/10 shadow-2xl">
-                <BorderBeam duration={10} size={100} colorFrom="#3b82f6" colorTo="#a855f7" />
-
-                <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-3">
-                      <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Name</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={formState.name}
-                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium"
-                        placeholder="John Doe"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-3">
-                      <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Email</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formState.email}
-                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium"
-                        placeholder="john@example.com"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Subject</label>
-                    <select
-                      name="subject"
-                      value={formState.subject}
-                      onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium appearance-none [&>option]:bg-gray-900 [&>option]:text-white"
-                      required
-                    >
-                      <option className="bg-gray-900 text-white" value="General Inquiry">General Inquiry</option>
-                      <option className="bg-gray-900 text-white" value="Start a Project">Start a Project</option>
-                      <option className="bg-gray-900 text-white" value="Partnership">Partnership</option>
-                      <option className="bg-gray-900 text-white" value="Careers">Careers</option>
-                    </select>
-                  </div>
-
-                  {formState.subject === 'Start a Project' && (
-                    <div className="space-y-3">
-                      <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Area of Interest</label>
-                      <select
-                        name="areaOfInterest"
-                        value={formState.areaOfInterest}
-                        onChange={(e) => setFormState({ ...formState, areaOfInterest: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium appearance-none [&>option]:bg-gray-900 [&>option]:text-white"
-                        required
-                      >
-                        <option className="bg-gray-900 text-white" value="">Select a service...</option>
-                        <option className="bg-gray-900 text-white" value="Web Development">Web Development</option>
-                        <option className="bg-gray-900 text-white" value="App Development">App Development</option>
-                        <option className="bg-gray-900 text-white" value="IoT Development">IoT Development</option>
-                        <option className="bg-gray-900 text-white" value="AI Automations">AI Automations</option>
-                        <option className="bg-gray-900 text-white" value="Digital Marketing">Digital Marketing</option>
-                      </select>
-                    </div>
-                  )}
-
-                  {formState.subject === 'Partnership' && (
-                    <>
-                      <div className="space-y-3">
-                        <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Company Name</label>
-                        <input
-                          type="text"
-                          name="companyName"
-                          value={formState.companyName}
-                          onChange={(e) => setFormState({ ...formState, companyName: e.target.value })}
-                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium"
-                          placeholder="Your Company Name"
-                          required
-                        />
-                      </div>
-
-                      <div className="space-y-3">
-                        <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Your Role in Company</label>
-                        <input
-                          type="text"
-                          name="role"
-                          value={formState.role}
-                          onChange={(e) => setFormState({ ...formState, role: e.target.value })}
-                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium"
-                          placeholder="e.g., CEO, Founder, Business Development Manager"
-                          required
-                        />
-                      </div>
-
-                      <div className="space-y-3">
-                        <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Year Company Started</label>
-                        <input
-                          type="number"
-                          name="yearStarted"
-                          value={formState.yearStarted}
-                          onChange={(e) => setFormState({ ...formState, yearStarted: e.target.value })}
-                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium"
-                          placeholder="e.g., 2020"
-                          min="1900"
-                          max={new Date().getFullYear()}
-                          required
-                        />
-                      </div>
-                    </>
-                  )}
-
-                  {formState.subject === 'Careers' && (
-                    <>
-                      <div className="space-y-3">
-                        <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Area of Work Looking For</label>
-                        <select
-                          name="interestedArea"
-                          value={formState.interestedArea}
-                          onChange={(e) => setFormState({ ...formState, interestedArea: e.target.value })}
-                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium appearance-none [&>option]:bg-gray-900 [&>option]:text-white"
-                          required
-                        >
-                          <option className="bg-gray-900 text-white" value="">Select area of work...</option>
-                          <option className="bg-gray-900 text-white" value="Web Development">Web Development</option>
-                          <option className="bg-gray-900 text-white" value="App Development">App Development</option>
-                          <option className="bg-gray-900 text-white" value="IoT Development">IoT Development</option>
-                          <option className="bg-gray-900 text-white" value="AI/ML Engineering">AI/ML Engineering</option>
-                          <option className="bg-gray-900 text-white" value="Digital Marketing">Digital Marketing</option>
-                          <option className="bg-gray-900 text-white" value="UI/UX Design">UI/UX Design</option>
-                          <option className="bg-gray-900 text-white" value="Project Management">Project Management</option>
-                          <option className="bg-gray-900 text-white" value="Business Development">Business Development</option>
-                          <option className="bg-gray-900 text-white" value="Other">Other</option>
-                        </select>
-                      </div>
-
-                      <div className="space-y-3">
-                        <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Years of Experience</label>
-                        <select
-                          name="yearsOfExperience"
-                          value={formState.yearsOfExperience}
-                          onChange={(e) => setFormState({ ...formState, yearsOfExperience: e.target.value })}
-                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium appearance-none [&>option]:bg-gray-900 [&>option]:text-white"
-                          required
-                        >
-                          <option className="bg-gray-900 text-white" value="">Select experience...</option>
-                          <option className="bg-gray-900 text-white" value="6 months">6 months</option>
-                          <option className="bg-gray-900 text-white" value="0-1 year">0-1 year</option>
-                          <option className="bg-gray-900 text-white" value="1-2 years">1-2 years</option>
-                          <option className="bg-gray-900 text-white" value="2-3 years">2-3 years</option>
-                          <option className="bg-gray-900 text-white" value="Above 3 years">Above 3 years</option>
-                        </select>
-                      </div>
-
-                      {(formState.yearsOfExperience === '1-2 years' ||
-                        formState.yearsOfExperience === '2-3 years' ||
-                        formState.yearsOfExperience === 'Above 3 years') && (
-                          <div className="space-y-3">
-                            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Your Previous Worked Company</label>
-                            <input
-                              type="text"
-                              name="previousCompany"
-                              value={formState.previousCompany}
-                              onChange={(e) => setFormState({ ...formState, previousCompany: e.target.value })}
-                              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium"
-                              placeholder="Your most recent company"
-                              required
-                            />
-                          </div>
-                        )}
-                    </>
-                  )}
-
-                  <div className="space-y-3">
-                    <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Phone Number</label>
-                    <div className="flex flex-col min-[375px]:flex-row gap-2">
-                      <select
-                        name="countryCode"
-                        value={formState.countryCode}
-                        onChange={(e) => setFormState({ ...formState, countryCode: e.target.value })}
-                        className="w-full min-[375px]:w-24 md:w-32 bg-white/5 border border-white/10 rounded-xl px-2 md:px-3 py-2 md:py-3 text-xs md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium [&>option]:bg-gray-900 [&>option]:text-white"
-                      >
-                        <option className="bg-gray-900 text-white" value="+91">🇮🇳 +91</option>
-                        <option className="bg-gray-900 text-white" value="+1">🇺🇸 +1</option>
-                        <option className="bg-gray-900 text-white" value="+44">🇬🇧 +44</option>
-                        <option className="bg-gray-900 text-white" value="+61">🇦🇺 +61</option>
-                        <option className="bg-gray-900 text-white" value="+81">🇯🇵 +81</option>
-                        <option className="bg-gray-900 text-white" value="+86">🇨🇳 +86</option>
-                        <option className="bg-gray-900 text-white" value="+33">🇫🇷 +33</option>
-                        <option className="bg-gray-900 text-white" value="+49">🇩🇪 +49</option>
-                        <option className="bg-gray-900 text-white" value="+7">🇷🇺 +7</option>
-                        <option className="bg-gray-900 text-white" value="+55">🇧🇷 +55</option>
-                        <option className="bg-gray-900 text-white" value="+27">🇿🇦 +27</option>
-                        <option className="bg-gray-900 text-white" value="+82">🇰🇷 +82</option>
-                        <option className="bg-gray-900 text-white" value="+65">🇸🇬 +65</option>
-                        <option className="bg-gray-900 text-white" value="+971">🇦🇪 +971</option>
-                        <option className="bg-gray-900 text-white" value="+966">🇸🇦 +966</option>
-                        <option className="bg-gray-900 text-white" value="+60">🇲🇾 +60</option>
-                        <option className="bg-gray-900 text-white" value="+62">🇮🇩 +62</option>
-                        <option className="bg-gray-900 text-white" value="+63">🇵🇭 +63</option>
-                        <option className="bg-gray-900 text-white" value="+66">🇹🇭 +66</option>
-                        <option className="bg-gray-900 text-white" value="+84">🇻🇳 +84</option>
-                        <option className="bg-gray-900 text-white" value="+92">🇵🇰 +92</option>
-                        <option className="bg-gray-900 text-white" value="+880">🇧🇩 +880</option>
-                        <option className="bg-gray-900 text-white" value="+94">🇱🇰 +94</option>
-                        <option className="bg-gray-900 text-white" value="+977">🇳🇵 +977</option>
-                      </select>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formState.phone}
-                        onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium"
-                        placeholder="98765 43210"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <label className="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Message</label>
-                    <textarea
-                      rows={4}
-                      name="message"
-                      value={formState.message}
-                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 md:py-3 text-[13px] md:text-base text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all font-medium resize-none"
-                      placeholder="Tell us about your project..."
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={status === 'loading'}
-                    className={`w-full py-3 md:py-4 rounded-xl text-white font-bold text-base md:text-lg shadow-lg transition-all flex items-center justify-center gap-2 ${status === 'success'
-                      ? 'bg-green-600 hover:bg-green-700'
-                      : status === 'error'
-                        ? 'bg-red-600 hover:bg-red-700'
-                        : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-purple-500/25 transform hover:scale-[1.02] active:scale-[0.98]'
-                      }`}
-                  >
-                    {status === 'loading' ? (
-                      <span className="animate-pulse">Sending...</span>
-                    ) : status === 'success' ? (
-                      <motion.div
-                        initial={{ scale: 0.5, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        className="flex items-center gap-2"
-                      >
-                        <motion.div
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-                          className="bg-white text-green-600 rounded-full p-1"
-                        >
-                          <Check className="w-4 h-4" strokeWidth={3} />
-                        </motion.div>
-                        <span>Message Sent!</span>
-                      </motion.div>
-                    ) : status === 'error' ? (
-                      <span className="text-sm">
-                        {errorMessage || 'Failed to Send. Try Again.'}
-                      </span>
-                    ) : (
-                      <>
-                        <SendIcon className="w-5 h-5" />
-                        Send
-                      </>
-                    )}
-                  </button>
-                </form>
-              </div>
-            </motion.div>
-
-          </div>
-        </div>
-      </section>
-
-
+      {/* ---------------- Overlays ---------------- */}
       <AnimatePresence>
         {status === 'loading' && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl"
+            className="theme-light fixed inset-0 z-[120] flex items-center justify-center p-6"
           >
-            <div className="text-center">
-              <motion.div
-                initial={{ x: -50, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                className="relative w-24 h-24 mx-auto mb-8"
-              >
-                {/* Orbital Rings */}
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                  className="absolute inset-0 rounded-full border-2 border-purple-500/30 border-t-purple-500"
-                />
-                <motion.div
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                  className="absolute inset-2 rounded-full border-2 border-blue-500/30 border-b-blue-500"
-                />
-
-                {/* Center Icon */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div
-                    animate={{
-                      y: [0, -10, 0],
-                      rotate: [0, 5, 0]
-                    }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <SendIcon className="w-8 h-8 text-white" />
-                  </motion.div>
+            <div className="w-full max-w-sm text-center">
+              <Monitor withFigure tilt={-4} className="ml-[18%] w-[70%]">
+                <div className="flex h-full items-center justify-center bg-white">
+                  <span className="flex gap-2">
+                    {[0, 1, 2].map((i) => (
+                      <motion.span
+                        key={i}
+                        className="h-3 w-3 rounded-full bg-signal"
+                        animate={{ y: [0, -10, 0] }}
+                        transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }}
+                      />
+                    ))}
+                  </span>
                 </div>
-              </motion.div>
-
-              <motion.h3
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="text-2xl font-bold text-white mb-2"
-              >
-                Transmitting Data...
-              </motion.h3>
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="text-gray-400"
-              >
-                Establishing secure connection
-              </motion.p>
+              </Monitor>
+              <h3 className="display mt-12 text-5xl">sending…</h3>
+              <p className="mt-3 text-muted">our human is at the machine.</p>
             </div>
           </motion.div>
         )}
 
         {status === 'success' && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ clipPath: 'circle(0% at 50% 50%)' }}
+            animate={{ clipPath: 'circle(150% at 50% 50%)' }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl"
+            transition={{ duration: 0.8, ease: EASE }}
+            className="theme-red fixed inset-0 z-[120] flex items-center justify-center p-6"
           >
-            <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.5, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="bg-[#0A0A12] border border-white/10 p-8 md:p-12 rounded-[2rem] shadow-2xl max-w-lg w-full text-center relative overflow-hidden"
-            >
-              {/* Background Glow */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-purple-500/20 rounded-full blur-[50px]" />
-
-              <motion.div
+            <div className="max-w-xl text-center">
+              <motion.span
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-                className="w-24 h-24 bg-gradient-to-tr from-green-400 to-emerald-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg shadow-green-500/30 relative z-10"
+                transition={{ delay: 0.3, type: 'spring', stiffness: 200 }}
+                className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-white text-signal"
               >
-                <Check className="w-12 h-12 text-white" strokeWidth={3} />
-              </motion.div>
-
-              <motion.h3
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="text-3xl font-bold text-white mb-4 relative z-10"
-              >
-                Message Sent!
-              </motion.h3>
-
-              <motion.p
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="text-gray-400 mb-8 relative z-10"
-              >
-                Thank you for reaching out. We have received your transmission and will get back to you shortly.
-              </motion.p>
-
-              <motion.button
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.5 }}
+                <Check className="h-12 w-12" strokeWidth={3} />
+              </motion.span>
+              <h3 className="display mt-10 text-6xl md:text-8xl">
+                message <span className="accent-serif text-ink">sent!</span>
+              </h3>
+              <p className="mt-6 text-lg text-white/90">
+                Thank you for reaching out. We have received your message and will get back to you shortly.
+              </p>
+              <button
                 onClick={() => setStatus('idle')}
-                className="px-8 py-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-full text-white font-semibold transition-all relative z-10"
+                className="mt-10 rounded-full bg-white px-8 py-4 font-medium text-ink transition-colors hover:bg-ink hover:text-white"
               >
-                Close
-              </motion.button>
-            </motion.div>
+                close
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="block">
+      <span className="field-label">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+function Select({ children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <div className="relative">
+      <select {...props} className="field appearance-none pr-8">
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+    </div>
+  );
+}
+
+function Reveal({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ height: 0, opacity: 0 }}
+      animate={{ height: 'auto', opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }}
+      transition={{ duration: 0.5, ease: EASE }}
+      className="overflow-hidden"
+    >
+      {children}
+    </motion.div>
   );
 }

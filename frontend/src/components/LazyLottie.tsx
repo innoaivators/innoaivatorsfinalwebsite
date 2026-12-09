@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { LottieRefCurrentProps } from 'lottie-react';
 
 interface LazyLottieProps {
     animationPath: string;
@@ -23,38 +24,45 @@ export function LazyLottie({
     priority = false, // New priority prop
 }: LazyLottieProps & { priority?: boolean }) {
     const containerRef = useRef<HTMLDivElement>(null);
+    const lottieRef = useRef<LottieRefCurrentProps | null>(null);
     const [isVisible, setIsVisible] = useState(priority); // Initialize as visible if priority is true
+    const [inViewport, setInViewport] = useState(true);
     const [Lottie, setLottie] = useState<any>(null);
     const [animationData, setAnimationData] = useState<any>(null);
 
-    // Intersection Observer to detect when component is in viewport
+    // Intersection Observer to detect when component is in viewport (triggers load & pauses off-screen)
     useEffect(() => {
-        if (priority) return; // Skip observer if priority is true
+        const el = containerRef.current;
+        if (!el) return;
 
         const observer = new IntersectionObserver(
             (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting && !isVisible) {
+                for (const entry of entries) {
+                    setInViewport(entry.isIntersecting);
+                    if (entry.isIntersecting) {
                         setIsVisible(true);
                     }
-                });
+                }
             },
             {
-                rootMargin: '400px', // Start loading much earlier (was 50px)
+                rootMargin: '400px',
                 threshold: 0.01,
             }
         );
 
-        if (containerRef.current) {
-            observer.observe(containerRef.current);
-        }
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
 
-        return () => {
-            if (containerRef.current) {
-                observer.unobserve(containerRef.current);
-            }
-        };
-    }, [isVisible, priority]);
+    // Pause Lottie playback when scrolled out of view to save CPU/SVG paint
+    useEffect(() => {
+        if (!lottieRef.current || !autoplay) return;
+        if (inViewport) {
+            lottieRef.current.play();
+        } else {
+            lottieRef.current.pause();
+        }
+    }, [inViewport, autoplay, animationData]);
 
     // Load Lottie library and animation data when visible
     useEffect(() => {
@@ -104,15 +112,16 @@ export function LazyLottie({
         <div ref={containerRef} className={className} style={style}>
             {!isVisible || !Lottie || !animationData ? (
                 // Loading skeleton
-                <div className="w-full h-full bg-white/5 animate-pulse rounded-lg flex items-center justify-center">
-                    <div className="w-16 h-16 border-4 border-white/20 border-t-white/60 rounded-full animate-spin" />
+                <div className="w-full h-full bg-fg/5 animate-pulse rounded-lg flex items-center justify-center">
+                    <div className="w-12 h-12 border-2 border-fg/15 border-t-accent rounded-full animate-spin" />
                 </div>
             ) : (
                 // Render Lottie animation
                 <Lottie
+                    lottieRef={lottieRef}
                     animationData={animationData}
                     loop={loop}
-                    autoplay={autoplay}
+                    autoplay={autoplay && inViewport}
                     className={className}
                     style={style}
                 />

@@ -11,7 +11,7 @@
     <meta name="author" content="InnoAivators" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://innoaivators.com/" />
-    <meta name="theme-color" content="#050205" />
+    <meta name="theme-color" content="#F5F3EE" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -72,13 +72,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     
-    <!-- Preload Critical Assets -->
-    <link rel="preload" as="image" href="/src/assets/new logo.jpeg" />
-    <link rel="preload" as="fetch" href="/src/assets/animations/responsive_xperience.json" crossorigin="anonymous" />
-    <link rel="preload" as="video" href="/src/backgroundeffects/3129977-uhd_3840_2160_30fps.mp4" type="video/mp4" />
-    
     <!-- Optimized Font Loading with font-display swap -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Non-blocking: page paints immediately with fallbacks, fonts swap in when ready -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
   </head>
   <body>
     <div id="root"></div>

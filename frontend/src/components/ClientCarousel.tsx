@@ -1,62 +1,45 @@
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
+import { Marquee } from './ui/Marquee';
+import { SectionLabel } from './ui/Reveal';
 
-import 'swiper/css';
-
-// Import local logos
 import clientLogo1 from '../assets/clients/wetrek_new.png';
 import clientLogo2 from '../assets/clients/glossix_new.png';
 import clientLogo3 from '../assets/clients/nanofly_new.png';
 
 const clients = [
-  { logo: clientLogo1, name: "WE TREK TOURS TRAVELS" },
-  { logo: clientLogo2, name: "GLOSSIXPRO" },
-  { logo: clientLogo3, name: "NANOFLY INFOTECH" },
+  { logo: clientLogo1, name: 'We Trek Tours & Travels' },
+  { logo: clientLogo2, name: 'Glossixpro' },
+  { logo: clientLogo3, name: 'Nanofly Infotech' },
+  { logo: null, name: 'Agaram Solar Solutions' },
+  { logo: null, name: 'Metallica Kuwait' },
+  { logo: null, name: 'aatzy' },
 ];
-
-const duplicatedClients = [...clients, ...clients];
 
 export function ClientCarousel() {
   return (
-    <div className="bg-gray-800 py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center text-white mb-8">Our Clients and Partnership</h2>
-        <Swiper
-          modules={[Autoplay]}
-          spaceBetween={50}
-          slidesPerView={1}
-          breakpoints={{
-            640: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-          }}
-          loop={true}
-          autoplay={{
-            delay: 2000,
-            disableOnInteraction: false,
-          }}
-          speed={1000}
-          className="mySwiper"
-        >
-          {duplicatedClients.map((client, index) => (
-            <SwiperSlide key={index} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <div className="flex items-center space-x-4 w-full h-24 transition-opacity duration-300 hover:opacity-80">
-                <div className="flex-shrink-0 w-16 h-16 flex items-center justify-center">
-                  <img
-                    src={client.logo}
-                    alt={`${client.name} logo`}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-                <div className="flex-grow">
-                  <span className="text-white font-extrabold text-xs md:text-sm tracking-[0.2em] uppercase line-clamp-2" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                    {client.name}
-                  </span>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+    <section className="border-y border-fg/10 py-16">
+      <div className="mb-10 flex flex-col gap-2 px-5 md:flex-row md:items-end md:justify-between md:px-10">
+        <SectionLabel index="05">trusted by</SectionLabel>
+        <p className="label">clients &amp; partners — 2024 → now</p>
       </div>
-    </div>
+      <Marquee duration={35}>
+        {clients.map((client) => (
+          <div key={client.name} className="mx-6 flex items-center gap-4 md:mx-10">
+            {client.logo ? (
+              <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-fg/10 bg-white p-2">
+                <img src={client.logo} alt={`${client.name} logo`} className="max-h-full max-w-full object-contain" />
+              </span>
+            ) : (
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-fg/20 font-mono text-xs uppercase">
+                {client.name.slice(0, 2)}
+              </span>
+            )}
+            <span className="whitespace-nowrap text-3xl font-medium lowercase tracking-[-0.03em] text-fg/80 md:text-5xl">
+              {client.name}
+            </span>
+            <span className="ml-6 h-3 w-3 rounded-full bg-accent md:ml-10" />
+          </div>
+        ))}
+      </Marquee>
+    </section>
   );
 }

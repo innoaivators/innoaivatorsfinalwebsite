@@ -18,6 +18,19 @@ export const SERVICE_LINKS = [
     { name: 'Digital Marketing', path: '/digital-marketing', color: 'bg-orange-500' },
 ];
 
+// Contact & social
+export const CONTACT_INFO = {
+    email: 'business@innoaivators.com',
+    phones: ['+91 90877 86231', '+91 95664 65970'],
+    address: 'Near Thanku Bakery, Thiruparankundram Rd, Pallivasal Complex, Madurai, Tamil Nadu 625011',
+    coords: '9.9252° N, 78.1198° E',
+};
+
+export const SOCIAL_LINKS = [
+    { name: 'Instagram', href: 'https://www.instagram.com/inno_aivators' },
+    { name: 'Facebook', href: 'https://www.facebook.com/share/1Buxv7SZ6c/' },
+];
+
 export const ALL_NAV_ITEMS = [
     ...NAV_LINKS,
     ...SERVICE_LINKS
@@ -119,9 +132,9 @@ export const TESTIMONIALS_DATA = [
 ];
 
 export const STATS_DATA = [
-    { value: 500, suffix: '+', label: 'Projects Completed', duration: 2 },
-    { value: 200, suffix: '+', label: 'Happy Clients', duration: 2.2 },
-    { value: 50, suffix: '+', label: 'Team Members', duration: 2.4 },
+    { value: 50, suffix: '+', label: 'Projects Completed', duration: 2 },
+    { value: 20, suffix: '+', label: 'Happy Clients', duration: 2.2 },
+    { value: 10, suffix: '+', label: 'Team Members', duration: 2.4 },
     { value: 99, suffix: '%', label: 'Client Satisfaction', duration: 2.6 }
 ];
 
