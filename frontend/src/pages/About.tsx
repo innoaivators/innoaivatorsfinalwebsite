@@ -6,14 +6,8 @@ import { ArrowUpRight, RocketIcon, TargetIcon, TrophyIcon, UsersIcon } from 'luc
 import { SEO } from '../components/SEO';
 import { FadeUp, LineReveal, SectionLabel } from '../components/ui/Reveal';
 import { BrandText, LogoMark } from '../components/ui/Brand';
+import { Figure } from '../components/ui/Monitor';
 import { Marquee } from '../components/ui/Marquee';
-
-import abdur from '../team/abdur.jpg';
-import afsal from '../team/afsal.jpg';
-import allen from '../team/allen.jpg';
-import mafaz from '../team/mafaz.jpg';
-import safiq from '../team/safiq.jpg';
-import vigneshwaran from '../team/vigneshwaran.png';
 
 const EASE = [0.7, 0, 0.2, 1] as const;
 
@@ -26,17 +20,17 @@ const VALUES = [
 
 const JOURNEY = [
   {
-    year: '2020',
+    year: '2024',
     title: 'the spark',
-    text: 'Innoaivators emerged from a simple vision: to bridge the gap between cutting-edge technology and real-world business needs. What started as a small team of developers has grown into a full-service digital innovation agency.',
+    text: 'Founded in 2024, Innoaivators emerged from a simple vision: to bridge the gap between cutting-edge technology and real-world business needs. What started as a small team of developers has grown into a full-service digital innovation agency.',
   },
   {
-    year: '2021',
+    year: '2025',
     title: 'the reach',
     text: 'We serve clients across industries, from startups to enterprises, helping them leverage the power of web development, mobile apps, IoT, AI, and digital marketing to achieve their goals.',
   },
   {
-    year: '2022',
+    year: '2026',
     title: 'the team',
     text: 'Our diverse team brings together expertise in software engineering, design, data science, and business strategy to deliver holistic solutions that drive measurable results.',
   },
@@ -48,12 +42,12 @@ const JOURNEY = [
 ];
 
 const TEAM = [
-  { name: 'Abdur', role: 'Founder · Gen AI Specialist · IoT Developer', image: abdur },
-  { name: 'Afsal', role: 'Co-founder · CEO', image: afsal },
-  { name: 'Allen', role: 'Co-founder · MD', image: allen },
-  { name: 'Mafaz', role: 'Co-founder · AI Specialist & Prompt Engineer', image: mafaz },
-  { name: 'Safiq', role: 'Co-founder · Creative Designer & Developer', image: safiq },
-  { name: 'Vigneshwaran', role: 'Co-founder · Senior Developer', image: vigneshwaran },
+  { name: 'Abdur', role: 'Founder · Gen AI Specialist · IoT Developer' },
+  { name: 'Afsal', role: 'Co-founder · CEO' },
+  { name: 'Allen', role: 'Co-founder · MD' },
+  { name: 'Mafaz', role: 'Co-founder · AI Specialist & Prompt Engineer' },
+  { name: 'Safiq', role: 'Co-founder · Creative Designer & Developer' },
+  { name: 'Vigneshwaran', role: 'Co-founder · Senior Developer' },
 ];
 
 export function About() {
@@ -194,27 +188,28 @@ export function About() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {TEAM.map((m, i) => (
-            <FadeUp key={m.name} delay={(i % 3) * 0.08}>
-              <figure className="group" data-cursor="hello">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-fg/5">
-                  <img
-                    src={m.image}
-                    alt={m.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-bg/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-fg">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="absolute bottom-3 right-3 h-4 w-4 rounded-full bg-signal transition-transform duration-500 group-hover:scale-[2.5]" />
+            <FadeUp key={m.name} delay={(i % 3) * 0.08} className="h-full">
+              <article
+                data-cursor="hello"
+                className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-fg/15 bg-white/60 p-6 transition-colors duration-500 hover:border-accent md:p-8"
+              >
+                <div className="flex items-start justify-between">
+                  <span className="label text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  <Figure className="h-10 w-auto transition-transform duration-500 group-hover:scale-110" />
                 </div>
-                <figcaption className="mt-4">
-                  <p className="text-2xl font-medium lowercase tracking-[-0.03em] md:text-3xl">{m.name}</p>
-                  <p className="label mt-1">{m.role}</p>
-                </figcaption>
-              </figure>
+
+                <div className="mt-10">
+                  <h3 className="display text-4xl tracking-[-0.04em] transition-colors duration-300 group-hover:text-accent md:text-5xl">
+                    {m.name.toLowerCase()}
+                    <span className="text-accent">.</span>
+                  </h3>
+                  <p className="label mt-3 leading-relaxed">{m.role}</p>
+                </div>
+
+                <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" />
+              </article>
             </FadeUp>
           ))}
         </div>
