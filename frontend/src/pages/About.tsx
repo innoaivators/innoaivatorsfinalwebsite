@@ -194,15 +194,8 @@ function TheMark() {
       <SectionLabel index="01">the mark, explained</SectionLabel>
 
       <div className="mt-12 grid items-center gap-16 lg:grid-cols-12">
-        <FadeUp className="relative mx-auto w-full max-w-[560px] lg:col-span-6">
-          <div className="relative rounded-3xl border border-fg/15 bg-white px-10 py-16 md:px-14 md:py-20">
-            {/* source file is 176×139 — keep it near native size so it stays crisp */}
-            <LogoMark className="mx-auto w-full max-w-[300px]" />
-            {/* callouts */}
-            <Callout className="left-[8%] top-[2%]" label="01 · the human" />
-            <Callout className="right-[6%] top-[8%]" label="02 · the machine" />
-            <Callout className="bottom-[4%] right-[18%]" label="03 · iva — from innoaivators" />
-          </div>
+        <FadeUp className="mx-auto flex w-full max-w-[440px] items-center justify-center py-4 lg:col-span-6">
+          <LogoMark className="h-auto w-full max-w-[380px]" />
         </FadeUp>
 
         <div className="space-y-10 lg:col-span-6">
@@ -236,15 +229,6 @@ function TheMark() {
         </Marquee>
       </div>
     </section>
-  );
-}
-
-function Callout({ className, label }: { className: string; label: string }) {
-  return (
-    <span className={`absolute flex items-center gap-2 ${className}`}>
-      <span className="h-2 w-2 rounded-full bg-signal ring-4 ring-signal/20" />
-      <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white">{label}</span>
-    </span>
   );
 }
 
