@@ -7,6 +7,14 @@
             "destination": "https://innoaivators-backend.onrender.com/api/$1"
         },
         {
+            "source": "/portfolio",
+            "destination": "/portfolio/index.html"
+        },
+        {
+            "source": "/portfolio/deck",
+            "destination": "/portfolio/deck.html"
+        },
+        {
             "source": "/(.*)",
             "destination": "/index.html"
         }

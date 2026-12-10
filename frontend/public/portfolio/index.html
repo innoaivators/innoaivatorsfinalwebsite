@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Work | Innoaivators Portfolio</title>
+  <meta name="description" content="Innoaivators portfolio: live client websites, mobile apps, in-house enterprise software and digital marketing reels.">
+  <!-- Private client link: keep out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F5F3EE">
+
+  <meta property="og:title" content="Innoaivators | Selected Work">
+  <meta property="og:description" content="Live websites, mobile apps, enterprise software and reels, built by Innoaivators.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://innoaivators.com/logo.jpg">
+
+  <link rel="icon" type="image/jpeg" href="/logo.jpg">
+
+  <script>
+    document.documentElement.classList.add('js');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    // Embedded client sites can call focus()/scrollIntoView(), which scrolls
+    // this page too. Only allow scrolling that follows real user input.
+    (function () {
+      var savedY = 0, held = false, allowUntil = 0, budget = 0, lastWheel = 0;
+      var now = function () { return Date.now(); };
+      var allow = function (ms) { allowUntil = Math.max(allowUntil, now() + ms); };
+
+      // Wheel may move the page only as far as the wheel asked to.
+      window.addEventListener('wheel', function (e) {
+        var unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1;
+        if (now() - lastWheel > 1000) budget = 0;
+        budget += Math.abs(e.deltaY * unit) + 60;
+        lastWheel = now();
+      }, { passive: true, capture: true });
+      window.addEventListener('touchstart', function () { allow(1800); }, { passive: true, capture: true });
+      window.addEventListener('touchmove', function () { allow(1800); }, { passive: true, capture: true });
+      window.addEventListener('keydown', function () { allow(1200); }, true);
+      window.addEventListener('mousedown', function () { held = true; }, true);   // scrollbar drag
+      window.addEventListener('mouseup', function () { held = false; allow(300); }, true);
+
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY, jump = Math.abs(y - savedY);
+        if (held || now() < allowUntil || document.body.style.overflow === 'hidden') { savedY = y; return; }
+        if (jump <= budget) { budget -= jump; savedY = y; return; }
+        if (jump > 2) window.scrollTo({ top: savedY, behavior: 'instant' });
+      }, { passive: true });
+
+      // In-page navigation: scroll to an element and make sure we end up there.
+      window.guardedScrollTo = function (el) {
+        if (!el) return;
+        var margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        var target = Math.round(el.getBoundingClientRect().top + window.scrollY - margin);
+        allow(1400);
+        window.scrollTo({ top: target, behavior: 'smooth' });
+        setTimeout(function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var dest = Math.min(target, max);
+          allow(100);
+          if (Math.abs(window.scrollY - dest) > 4) window.scrollTo({ top: dest, behavior: 'instant' });
+          savedY = window.scrollY;
+        }, 1450);
+      };
+    })();
+    // Stop embedded iframes from scrolling the page when they grab focus
+    (function () {
+      var origFocus = HTMLElement.prototype.focus;
+      HTMLElement.prototype.focus = function (options) {
+        var safe = typeof options === 'object' && options !== null ? Object.assign({}, options) : {};
+        safe.preventScroll = true;
+        return origFocus.call(this, safe);
+      };
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    var v = function (n) { return 'rgb(var(--' + n + ') / <alpha-value>)'; };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: v('bg'), fg: v('fg'), muted: v('muted'), accent: v('accent'), 'on-accent': v('on-accent'),
+            signal: '#E02424', ink: '#0D0D0D', paper: '#F5F3EE'
+          },
+          fontFamily: {
+            sans: ['"Inter Tight"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          letterSpacing: { tightest: '-0.06em' }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/portfolio/style.css">
+</head>
+<body class="theme-light">
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ================================================================ HEADER -->
+  <header id="mainHeader" class="theme-light fixed inset-x-0 top-0 z-[60] transition-transform duration-500" style="background:transparent">
+    <div id="headerBg" class="absolute inset-0 -z-10 border-b border-fg/10 bg-bg/85 opacity-0 backdrop-blur-md transition-opacity duration-500"></div>
+    <div class="mx-auto flex items-center justify-between gap-4 px-5 py-4 md:px-10">
+      <a href="#hero" class="flex items-center gap-3" aria-label="Innoaivators portfolio home">
+        <svg viewBox="6 11 163 119" class="h-9 w-auto md:h-10" role="img" aria-label="Innoaivators logo">
+          <circle cx="59" cy="26" r="12" fill="#E02424"/>
+          <path d="M 44 42 C 51 42, 56 46, 59 53 L 66 67 C 68 71, 70 72.5, 75 72.5 L 91.5 72.5 C 96 72.5, 96 80.5, 91.5 80.5 L 66 80.5 C 59 80.5, 55 78, 51.5 71.5 L 45 60.5 C 44 59, 43 60, 43.5 62 L 45.5 76 C 46 80, 44.5 85, 43 90 L 31.5 122 C 30.5 125.5, 28 126.5, 24 126.5 L 14 126.5 C 10 126.5, 9 123.5, 10.5 118.5 L 29.5 55 C 32.5 46, 37.5 42, 44 42 Z" fill="#E02424"/>
+          <path fill-rule="evenodd" fill="#0D0D0D" d="M 94 25 L 159.5 25 C 161.8 25, 162.6 26.4, 161.9 28.6 L 151.3 63.8 C 150.7 65.7, 149.2 66.8, 147 66.8 L 80 66.8 C 77.7 66.8, 76.9 65.4, 77.6 63.2 L 89.2 28 C 89.9 26.1, 91.6 25, 94 25 Z M 95.5 29.8 L 84.5 62.2 L 144.8 62.2 L 154.8 29.8 Z"/>
+          <path fill="#0D0D0D" d="M 110.5 66.5 L 127 66.5 L 128 74.5 L 131 77.5 C 131.5 78.2, 130.8 78.8, 129.5 78.8 L 105.5 78.8 C 104.2 78.8, 103.5 78.2, 104.2 77.4 L 108 74.5 Z"/>
+          <path fill="#0D0D0D" d="M 54.5 87 L 69.8 89.3 C 70.7 89.4, 71.3 90.1, 71.7 91 L 82.6 111 L 95.2 92.5 C 95.8 91.7, 96.6 91.4, 97.6 91.4 L 106 91.4 C 107.2 91.4, 107.6 92.3, 106.9 93.4 L 85.8 125.2 C 85.1 126.2, 84.2 126.6, 83 126.6 L 74.8 126.6 C 73.7 126.6, 73 125.9, 72.5 124.8 L 53.3 88.6 C 52.8 87.6, 53.4 86.8, 54.5 87 Z"/>
+          <path fill-rule="evenodd" fill="#0D0D0D" d="M 119 85 L 141.2 85 C 142.3 85, 143.1 85.5, 143.7 86.5 L 164.6 124.8 C 165.2 125.9, 164.6 126.6, 163.3 126.6 L 153.6 126.6 C 152.5 126.6, 151.7 126.1, 151.1 125.1 L 145.6 116.8 L 111.8 116.8 L 105.6 125.2 C 104.9 126.1, 104.1 126.6, 102.9 126.6 L 93.8 126.6 C 92.6 126.6, 92.1 125.8, 92.8 124.6 L 116.8 86.4 C 117.4 85.4, 118.1 85, 119 85 Z M 129.2 91.4 L 117.8 109.6 L 140.4 109.6 Z"/>
+        </svg>
+        <span class="flex items-baseline gap-2">
+          <span class="text-xl font-semibold lowercase tracking-[-0.04em] md:text-2xl" data-brand-i>innoaivators</span>
+          <span class="label hidden sm:inline">/ portfolio</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-6 lg:flex" aria-label="Sections">
+        <a href="#websites" class="label link-draw text-fg">web</a>
+        <a href="#apps" class="label link-draw text-fg">apps</a>
+        <a href="#products" class="label link-draw text-fg">products</a>
+        <a href="#marketing" class="label link-draw text-fg">reels</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#estimator" onclick="scrollToEstimator(event)" class="btn-pill hidden md:inline-flex">
+          <span>get a quote</span><i class="fa-solid fa-arrow-right -rotate-45 text-xs"></i>
+        </a>
+        <button id="mobileMenuBtn" class="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-signal lg:hidden" aria-label="Toggle navigation" aria-expanded="false">
+          <span>menu</span><span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="theme-red hidden h-[100svh] overflow-y-auto px-5 pb-10 pt-6">
+      <div class="label mb-6 text-fg/70">(menu) — jump to</div>
+      <nav class="flex flex-col">
+        <a href="#websites" class="mobile-nav-item display border-b border-fg/20 py-3 text-5xl">websites <sup class="label text-fg/70">11</sup></a>
+        <a href="#apps" class="mobile-nav-item display border-b border-fg/20 py-3 text-5xl">apps <sup class="label text-fg/70">02</sup></a>
+        <a href="#products" class="mobile-nav-item display border-b border-fg/20 py-3 text-5xl">products <sup class="label text-fg/70">04</sup></a>
+        <a href="#marketing" class="mobile-nav-item display border-b border-fg/20 py-3 text-5xl">reels <sup class="label text-fg/70">12</sup></a>
+        <a href="#estimator" onclick="scrollToEstimator(event)" class="mobile-nav-item display py-3 text-5xl"><span class="accent-serif">get a quote</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================ HERO -->
+    <section id="hero" class="relative flex min-h-[100svh] flex-col overflow-hidden">
+      <div class="dot-field" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex flex-1 flex-col px-5 pb-10 pt-28 md:px-10 md:pt-32">
+        <div class="grid grid-cols-2 gap-4 border-b border-fg/15 pb-4 md:grid-cols-4">
+          <span class="label text-fg">(00) — selected work</span>
+          <span class="label hidden md:block">web · apps · saas · media</span>
+          <span class="label hidden md:block">madurai, in · 9.9252° n</span>
+          <span class="label text-right">portfolio — 2026</span>
+        </div>
+
+        <div class="relative flex flex-1 flex-col justify-center py-10">
+          <h1 class="display h-hero relative z-10 lg:pr-[30vw]">
+            <span class="line"><span data-brand-i>built,</span></span>
+            <span class="line"><span class="pl-[10vw]"><span class="accent-serif text-accent">shipped,</span></span></span>
+            <span class="line"><span class="text-right lg:text-left lg:pl-[22vw]">proven.</span></span>
+          </h1>
+
+          <!-- Terminal "deploy log" -->
+          <div class="pointer-events-none absolute right-[1vw] top-1/2 hidden w-[26vw] max-w-[400px] -translate-y-1/2 lg:block" aria-hidden="true">
+            <div class="terminal">
+              <div class="work-frame-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="work-frame-url">~/innoaivators/deploy</span>
+              </div>
+              <div id="terminalBody" class="terminal-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid items-end gap-8 md:grid-cols-12">
+          <div class="reveal md:col-span-6 lg:col-span-5">
+            <p class="max-w-md text-lg leading-snug text-fg/80 md:text-xl">
+              Live client websites, native apps, in-house enterprise software and reels that travel. Everything here is real, running and <span class="accent-serif text-accent">built by us.</span>
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#websites" class="btn-pill btn-solid"><span>explore the work</span><i class="fa-solid fa-arrow-down text-xs"></i></a>
+              <a href="https://wa.me/919087786231?text=Hi%20Innoaivators%20Technologies%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn-pill"><i class="fa-brands fa-whatsapp"></i><span>whatsapp us</span></a>
+            </div>
+          </div>
+
+          <ul class="reveal label hidden space-y-1.5 md:col-span-4 md:col-start-8 md:block lg:col-span-3 lg:col-start-8">
+            <li>01 · client websites</li>
+            <li>02 · mobile apps</li>
+            <li>03 · enterprise products</li>
+            <li>04 · reels &amp; growth</li>
+          </ul>
+
+          <div class="flex justify-end md:col-span-2 md:col-start-11">
+            <a href="#websites" aria-label="Scroll to the work" class="group relative flex h-32 w-32 items-center justify-center md:h-36 md:w-36">
+              <svg viewBox="0 0 100 100" class="spin-slow absolute inset-0 h-full w-full">
+                <defs><path id="badgeCircle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+                <text class="fill-fg font-mono uppercase" style="font-size:8.4px;letter-spacing:2.2px">
+                  <textPath href="#badgeCircle">scroll · selected work · 2026 · </textPath>
+                </text>
+              </svg>
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-on-accent transition-transform duration-500 group-hover:scale-110">
+                <i class="fa-solid fa-arrow-down"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Numbers -->
+        <div class="mt-12 grid grid-cols-2 border-t border-fg/15 md:grid-cols-4">
+          <div class="reveal border-b border-fg/15 py-6 pr-4 md:border-b-0 md:border-r">
+            <div class="display text-6xl md:text-7xl">11</div>
+            <div class="label mt-3">live client websites</div>
+          </div>
+          <div class="reveal border-b border-fg/15 py-6 pl-4 md:border-b-0 md:border-r md:px-6">
+            <div class="display text-6xl md:text-7xl">02</div>
+            <div class="label mt-3">mobile apps</div>
+          </div>
+          <div class="reveal py-6 pr-4 md:border-r md:border-fg/15 md:px-6">
+            <div class="display text-6xl md:text-7xl">04</div>
+            <div class="label mt-3">enterprise products</div>
+          </div>
+          <div class="reveal py-6 pl-4 md:px-6">
+            <div class="display text-6xl text-accent md:text-7xl">12</div>
+            <div class="label mt-3">reels shipped</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ CLIENT MARQUEE -->
+    <div class="theme-red marquee border-y border-ink/10 py-6" aria-label="Clients" style="--marquee-duration:45s">
+      <div class="marquee-track" id="clientMarquee"></div>
+      <div class="marquee-track" id="clientMarquee2" aria-hidden="true"></div>
+    </div>
+
+    <!-- ================================================================ WEBSITES -->
+    <section id="websites" class="theme-dark px-5 py-24 md:px-10 md:py-32">
+      <div class="mb-16 grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="reveal md:col-span-8">
+          <span class="label text-fg">(01) — web engineering</span>
+          <h2 class="display h-section mt-6">websites, <span class="accent-serif text-accent">live.</span></h2>
+        </div>
+        <div class="reveal md:col-span-4">
+          <p class="text-fg/70">Fast, mobile-first, conversion-focused sites for regional and international businesses. Each preview below is the real site, running right now.</p>
+          <div class="label mt-4 flex items-center gap-2 text-fg"><span class="live-dot"></span> 11 production sites</div>
+        </div>
+      </div>
+      <div id="websitesContainer" class="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3"></div>
+      <div class="mt-16 flex justify-center"><button id="websitesMore" class="btn-pill"><span>show all 11 sites</span><i class="fa-solid fa-plus text-xs"></i></button></div>
+    </section>
+
+    <!-- ================================================================ APPS -->
+    <section id="apps" class="px-5 py-24 md:px-10 md:py-32">
+      <div class="mb-16 grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="reveal md:col-span-8">
+          <span class="label text-fg">(02) — ios &amp; android</span>
+          <h2 class="display h-section mt-6">apps for <span class="accent-serif text-accent">every pocket.</span></h2>
+        </div>
+        <p class="reveal text-fg/70 md:col-span-4">Smooth 60fps interfaces, real-time sync and cloud backends built to scale.</p>
+      </div>
+      <div id="appsContainer" class="grid grid-cols-1 gap-8 lg:grid-cols-2"></div>
+    </section>
+
+    <!-- ================================================================ PRODUCTS -->
+    <section id="products" class="theme-dark px-5 py-24 md:px-10 md:py-32">
+      <div class="mb-16 grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="reveal md:col-span-8">
+          <span class="label text-fg">(03) — innoaivators saas suite</span>
+          <h2 class="display h-section mt-6">software <span class="accent-serif text-accent">we own.</span></h2>
+        </div>
+        <div class="reveal md:col-span-4">
+          <p class="text-fg/70">Our own engines for operations, billing and customer growth, with no per-seat licence fees.</p>
+          <a href="https://wa.me/919087786231?text=Hi%20Innoaivators%2C%20I%20would%20like%20to%20request%20a%20live%20demo%20of%20your%20Enterprise%20ERP%20and%20AI%20CRM." target="_blank" rel="noopener" class="btn-pill btn-solid mt-6"><span>request a demo</span><i class="fa-solid fa-arrow-right -rotate-45 text-xs"></i></a>
+        </div>
+      </div>
+      <div id="productsContainer" class="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2"></div>
+    </section>
+
+    <!-- ================================================================ REELS -->
+    <section id="marketing" class="px-5 py-24 md:px-10 md:py-32">
+      <div class="mb-16 grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="reveal md:col-span-8">
+          <span class="label text-fg">(04) — performance media</span>
+          <h2 class="display h-section mt-6">reels that <span class="accent-serif text-accent">travel.</span></h2>
+        </div>
+        <div class="reveal md:col-span-4">
+          <p class="mb-5 text-fg/70">Strong hooks, clean colour grading and trend-aware editing that turn views into enquiries.</p>
+          <label class="label mr-3" for="reelClientSelect">client</label>
+          <select id="reelClientSelect" class="select">
+            <option value="all">all campaigns (12 reels)</option>
+            <option value="client-1">client 1 (3 reels)</option>
+            <option value="client-3">client 3 (2 reels)</option>
+            <option value="client-4">client 4 (3 reels)</option>
+            <option value="client-5">client 5 (4 reels)</option>
+          </select>
+        </div>
+      </div>
+      <div id="reelsContainer" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      <div class="mt-16 flex justify-center"><button id="reelsMore" class="btn-pill"><span>show all 12 reels</span><i class="fa-solid fa-plus text-xs"></i></button></div>
+    </section>
+
+    <!-- ================================================================ ESTIMATOR -->
+    <section id="estimator" class="theme-red px-5 py-24 md:px-10 md:py-32">
+      <div class="mb-14 grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="reveal md:col-span-8">
+          <span class="label text-fg">(05) — scope it</span>
+          <h2 class="display h-section mt-6">plan your <span class="accent-serif">next</span> build.</h2>
+        </div>
+        <p class="reveal text-fg/80 md:col-span-4">Pick what you need and we'll open WhatsApp with a ready-made brief for our team.</p>
+      </div>
+
+      <form id="estimatorForm" class="space-y-12" onsubmit="event.preventDefault(); submitEstimate();">
+        <fieldset>
+          <legend class="label mb-4 text-fg">01 — what are we building?</legend>
+          <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <label class="opt">
+              <input type="radio" name="solutionType" value="Custom Website" checked onchange="calculateEstimate()">
+              <div class="opt-box flex flex-col gap-6"><div class="flex items-center justify-between"><i class="fa-solid fa-globe text-xl"></i><span class="opt-check"><i class="fa-solid fa-check"></i></span></div><span class="text-lg font-semibold tracking-tight">Custom website</span></div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="solutionType" value="Mobile Application" onchange="calculateEstimate()">
+              <div class="opt-box flex flex-col gap-6"><div class="flex items-center justify-between"><i class="fa-solid fa-mobile-screen text-xl"></i><span class="opt-check"><i class="fa-solid fa-check"></i></span></div><span class="text-lg font-semibold tracking-tight">Mobile app</span></div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="solutionType" value="Enterprise ERP / CRM" onchange="calculateEstimate()">
+              <div class="opt-box flex flex-col gap-6"><div class="flex items-center justify-between"><i class="fa-solid fa-cubes text-xl"></i><span class="opt-check"><i class="fa-solid fa-check"></i></span></div><span class="text-lg font-semibold tracking-tight">ERP / CRM</span></div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="solutionType" value="Digital Marketing & Reels" onchange="calculateEstimate()">
+              <div class="opt-box flex flex-col gap-6"><div class="flex items-center justify-between"><i class="fa-brands fa-instagram text-xl"></i><span class="opt-check"><i class="fa-solid fa-check"></i></span></div><span class="text-lg font-semibold tracking-tight">Reels &amp; growth</span></div>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="label mb-4 text-fg">02 — add features (pick any)</legend>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+            <label class="opt"><input type="checkbox" name="addons" value="AI Chatbot / Automation" onchange="calculateEstimate()"><div class="opt-box flex items-center gap-3 !py-3"><span class="opt-check"><i class="fa-solid fa-check"></i></span><span class="text-sm font-medium">AI assistant / automation</span></div></label>
+            <label class="opt"><input type="checkbox" name="addons" value="Payment Gateway & Invoicing" onchange="calculateEstimate()"><div class="opt-box flex items-center gap-3 !py-3"><span class="opt-check"><i class="fa-solid fa-check"></i></span><span class="text-sm font-medium">Payment gateway / invoicing</span></div></label>
+            <label class="opt"><input type="checkbox" name="addons" value="WhatsApp Automation Integration" onchange="calculateEstimate()"><div class="opt-box flex items-center gap-3 !py-3"><span class="opt-check"><i class="fa-solid fa-check"></i></span><span class="text-sm font-medium">WhatsApp automation</span></div></label>
+            <label class="opt"><input type="checkbox" name="addons" value="SEO & Performance Optimization" onchange="calculateEstimate()"><div class="opt-box flex items-center gap-3 !py-3"><span class="opt-check"><i class="fa-solid fa-check"></i></span><span class="text-sm font-medium">SEO &amp; Core Web Vitals 95+</span></div></label>
+            <label class="opt"><input type="checkbox" name="addons" value="Admin Dashboard & Analytics" onchange="calculateEstimate()"><div class="opt-box flex items-center gap-3 !py-3"><span class="opt-check"><i class="fa-solid fa-check"></i></span><span class="text-sm font-medium">Admin dashboard &amp; analytics</span></div></label>
+            <label class="opt"><input type="checkbox" name="addons" value="High-Retention Video Reels Production" onchange="calculateEstimate()"><div class="opt-box flex items-center gap-3 !py-3"><span class="opt-check"><i class="fa-solid fa-check"></i></span><span class="text-sm font-medium">Reels production</span></div></label>
+          </div>
+        </fieldset>
+
+        <div class="theme-dark flex flex-col gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+          <div>
+            <div class="label">your brief</div>
+            <div id="scopeSummaryText" class="mt-2 text-xl font-semibold tracking-tight md:text-2xl">Custom Website (Core Architecture)</div>
+            <div id="scopeTimeline" class="label mt-2 text-accent">Estimated Delivery: 2 - 3 Weeks</div>
+          </div>
+          <button type="submit" class="btn-pill btn-solid shrink-0 !px-7 !py-4">
+            <i class="fa-brands fa-whatsapp text-lg"></i><span>send brief on whatsapp</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================================================================ WHY US -->
+    <section class="px-5 py-24 md:px-10 md:py-32">
+      <div class="grid gap-16 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="reveal">
+            <span class="label text-fg">(06) — why us</span>
+            <h2 class="display h-section mt-6">why teams <span class="accent-serif text-accent">pick us.</span></h2>
+          </div>
+          <div class="mt-14">
+            <div class="reveal grid grid-cols-12 gap-4 border-t border-fg/15 py-7">
+              <span class="label col-span-2">01</span>
+              <div class="col-span-10"><h4 class="text-2xl font-semibold tracking-tight">We own the whole stack</h4><p class="mt-2 text-fg/70">No fragile drag-and-drop builders. Every line is written for scale, speed, SEO and easy upkeep.</p></div>
+            </div>
+            <div class="reveal grid grid-cols-12 gap-4 border-t border-fg/15 py-7">
+              <span class="label col-span-2">02</span>
+              <div class="col-span-10"><h4 class="text-2xl font-semibold tracking-tight">Engineering + marketing</h4><p class="mt-2 text-fg/70">We pair the build with reels and performance marketing, so you get visitors and revenue, not just a site.</p></div>
+            </div>
+            <div class="reveal grid grid-cols-12 gap-4 border-y border-fg/15 py-7">
+              <span class="label col-span-2">03</span>
+              <div class="col-span-10"><h4 class="text-2xl font-semibold tracking-tight">Direct support</h4><p class="mt-2 text-fg/70">You talk to your engineering lead directly. Clear milestones, no ticket backlog, and dependable uptime support.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="reveal theme-dark relative self-start overflow-hidden rounded-3xl p-8 md:p-10 lg:col-span-5 lg:sticky lg:top-24">
+          <div class="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/25 blur-3xl"></div>
+          <div class="relative">
+            <div class="flex items-start justify-between gap-4 border-b border-fg/15 pb-6">
+              <div>
+                <span class="label">headquarters</span>
+                <h3 class="mt-2 text-2xl font-semibold tracking-tight" data-brand-i>innoaivators technologies</h3>
+              </div>
+              <span class="label flex items-center gap-2 text-fg"><span class="live-dot"></span>open</span>
+            </div>
+            <dl class="mt-2 text-sm">
+              <div class="flex justify-between gap-4 border-b border-fg/10 py-4"><dt class="text-fg/60">Website</dt><dd><a href="/" class="link-draw font-mono text-accent">innoaivators.com</a></dd></div>
+              <div class="flex justify-between gap-4 border-b border-fg/10 py-4"><dt class="text-fg/60">Core work</dt><dd class="text-right">Web, mobile, ERP/CRM &amp; reels</dd></div>
+              <div class="flex justify-between gap-4 border-b border-fg/10 py-4"><dt class="text-fg/60">Uptime</dt><dd class="font-mono">99.98% cloud</dd></div>
+              <div class="flex justify-between gap-4 border-b border-fg/10 py-4"><dt class="text-fg/60">Regions</dt><dd class="text-right">India, GCC &amp; global</dd></div>
+              <div class="flex justify-between gap-4 py-4"><dt class="text-fg/60">Based in</dt><dd class="text-right">Madurai, Tamil Nadu</dd></div>
+            </dl>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a href="/" class="btn-pill flex-1"><span>main website</span></a>
+              <a href="/portfolio/deck" class="btn-pill btn-solid flex-1"><span>open the deck</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ FOOTER -->
+    <footer class="theme-dark overflow-hidden px-5 pb-8 pt-24 md:px-10 md:pt-32">
+      <span class="label text-fg">(07) — next step</span>
+      <h2 class="display h-giant mt-8">
+        let's build<br><span class="accent-serif text-accent">something.</span>
+      </h2>
+
+      <div class="mt-12 flex flex-col gap-10 border-b border-fg/15 pb-14 md:flex-row md:items-end md:justify-between">
+        <div class="flex flex-wrap gap-3">
+          <a href="https://wa.me/919087786231?text=Hi%20Innoaivators%20Technologies%2C%20let%27s%20discuss%20our%20project." target="_blank" rel="noopener" class="btn-pill btn-solid !px-7 !py-4"><i class="fa-brands fa-whatsapp text-lg"></i><span>chat on whatsapp</span></a>
+          <a href="mailto:business@innoaivators.com" class="btn-pill !px-7 !py-4"><span>business@innoaivators.com</span></a>
+        </div>
+        <div class="label space-y-1.5 md:text-right">
+          <div class="text-fg">+91 90877 86231</div>
+          <div>madurai, tamil nadu · in</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between md:pr-20">
+        <span class="label">© 2026 innoaivators technologies</span>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="#hero" class="label link-draw text-fg">back to top</a>
+          <a href="/" class="label link-draw text-fg">innoaivators.com</a>
+          <a href="/portfolio/deck" class="label link-draw text-fg">deck view</a>
+          <button onclick="window.print()" class="label link-draw text-fg">export pdf</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================================================================ PROJECT SPEC MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm">
+    <div class="theme-light relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 shadow-2xl sm:p-10">
+      <button onclick="closeModal()" class="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-signal" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================ LIVE SITE SIMULATOR -->
+  <div id="siteViewerModal" class="theme-dark fixed inset-0 z-[70] hidden flex flex-col items-center justify-center !bg-ink/90 p-2 backdrop-blur-xl sm:p-4 md:p-6">
+    <div class="browser-simulator-window flex h-full w-full max-w-7xl flex-col">
+      <div class="browser-toolbar">
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <button onclick="closeSiteViewer()" class="h-3.5 w-3.5 rounded-full bg-signal" title="Close"></button>
+            <button onclick="reloadSiteViewer()" class="h-3.5 w-3.5 rounded-full bg-[#3a3733] hover:bg-white" title="Reload"></button>
+            <button onclick="toggleFullscreenSimulator()" class="h-3.5 w-3.5 rounded-full bg-[#3a3733] hover:bg-white" title="Fullscreen"></button>
+          </div>
+          <span id="siteViewerTitle" class="hidden max-w-[160px] truncate text-xs font-semibold sm:inline-block">Simulator</span>
+        </div>
+
+        <div class="browser-address-bar">
+          <i class="fa-solid fa-lock mr-2 text-[10px] text-green-400"></i>
+          <span id="siteViewerAddressText" class="truncate">https://innoaivators.com/</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="siteViewerSelect" onchange="switchSiteFromDropdown(this.value)" class="select hidden max-w-[180px] !py-1.5 !text-xs md:block"></select>
+          <div class="hidden items-center gap-1 rounded-full border border-white/10 p-0.5 sm:flex">
+            <button onclick="setViewerDevice('desktop')" id="devBtn-desktop" class="device-toggle-btn active-device" title="Desktop"><i class="fa-solid fa-desktop"></i></button>
+            <button onclick="setViewerDevice('tablet')" id="devBtn-tablet" class="device-toggle-btn" title="Tablet 768px"><i class="fa-solid fa-tablet-screen-button"></i></button>
+            <button onclick="setViewerDevice('mobile')" id="devBtn-mobile" class="device-toggle-btn" title="Mobile 390px"><i class="fa-solid fa-mobile-screen"></i></button>
+          </div>
+          <a id="siteViewerExternalLink" href="#" target="_blank" rel="noopener" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-xs text-[#a8a39a] hover:border-white hover:text-white" title="Open in new tab">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <button onclick="closeSiteViewer()" class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink hover:bg-signal hover:text-white" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="browser-viewport-container flex-1">
+        <div id="siteViewerLoader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-ink transition-opacity duration-300">
+          <div class="display text-6xl">loading<span class="accent-serif text-accent">…</span></div>
+          <div id="siteViewerLoaderText" class="label mt-4">connecting</div>
+        </div>
+        <iframe id="siteViewerIframe" class="viewport-desktop transition-all duration-300" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen onload="window.handleIframeLoaded && handleIframeLoaded()"></iframe>
+      </div>
+
+      <div class="flex h-8 items-center justify-between border-t border-white/10 bg-[#141414] px-4">
+        <span class="label flex items-center gap-2 !text-[10px]"><span class="live-dot"></span> innoaivators live preview</span>
+        <button onclick="reloadSiteViewer()" class="label link-draw !text-[10px] text-fg">reload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================ REEL THEATER -->
+  <div id="reelTheaterModal" class="theme-dark fixed inset-0 z-[70] hidden flex items-center justify-center !bg-ink/90 p-4 backdrop-blur-xl">
+    <div class="relative flex w-full max-w-4xl flex-col items-center justify-center gap-8 p-4 md:flex-row">
+      <button onclick="closeReelTheater()" class="absolute -top-10 right-2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink hover:bg-signal hover:text-white md:-right-12 md:top-0" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="reel-theater-frame shrink-0">
+        <div id="reelLoader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-ink text-center">
+          <div class="display text-4xl">loading<span class="accent-serif text-accent">…</span></div>
+          <div class="label mt-3">instagram stream</div>
+        </div>
+        <iframe id="reelTheaterIframe" class="h-full w-full border-none" src="about:blank" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen onload="window.handleReelLoaded && handleReelLoaded()"></iframe>
+      </div>
+
+      <div class="flex w-full max-w-md flex-1 flex-col justify-between gap-8">
+        <div>
+          <div class="mb-4 flex items-center justify-between">
+            <span id="theaterClientBadge" class="label text-fg">Client 1 Campaign</span>
+            <span id="theaterReelCounter" class="label">Reel 1 of 12</span>
+          </div>
+          <h3 id="theaterReelTitle" class="text-4xl font-semibold leading-none tracking-[-0.04em]">Reel</h3>
+          <div id="theaterReelMetrics" class="label mt-4 text-accent">views</div>
+          <p id="theaterReelDesc" class="mt-6 border-t border-fg/15 pt-6 text-fg/75"></p>
+        </div>
+
+        <div>
+          <div class="mb-4 flex gap-3">
+            <button onclick="prevTheaterReel()" class="btn-pill flex-1"><i class="fa-solid fa-arrow-left text-xs"></i><span>prev</span></button>
+            <button onclick="nextTheaterReel()" class="btn-pill btn-solid flex-1"><span>next</span><i class="fa-solid fa-arrow-right text-xs"></i></button>
+          </div>
+          <div class="flex gap-3 border-t border-fg/15 pt-4">
+            <a id="theaterDirectLink" href="#" target="_blank" rel="noopener" class="btn-pill btn-sm flex-1"><i class="fa-brands fa-instagram"></i><span>open on instagram</span></a>
+            <a href="https://wa.me/919087786231?text=Hi%20Innoaivators%2C%20I%20want%20to%20produce%20viral%20reels%20for%20my%20business." target="_blank" rel="noopener" class="btn-pill btn-sm"><i class="fa-brands fa-whatsapp"></i><span>order reels</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================ FLOATING WHATSAPP + TOAST -->
+  <a href="https://wa.me/919087786231?text=Hi%20Innoaivators%20Technologies%2C%20I%20am%20reviewing%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" id="floatWa" class="no-print group pointer-events-none fixed bottom-6 right-6 z-50 flex h-14 w-14 translate-y-24 items-center justify-center rounded-full bg-ink text-white opacity-0 shadow-xl ring-1 ring-white/30 transition-all duration-500 hover:scale-110 hover:bg-signal" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+    <span class="label pointer-events-none absolute right-16 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-2 !text-white opacity-0 transition-opacity group-hover:opacity-100">chat with us</span>
+  </a>
+
+  <div id="toast" class="fixed bottom-24 right-6 z-[80] hidden flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-xs font-medium text-white shadow-2xl">
+    <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+    <span id="toastMsg">Done</span>
+  </div>
+
+  <script src="/portfolio/app.js"></script>
+</body>
+</html>

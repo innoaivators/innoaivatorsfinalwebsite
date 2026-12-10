@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Connect, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -8,8 +8,33 @@ import { visualizer } from 'rollup-plugin-visualizer'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
+/**
+ * The client portfolio is a static page in public/portfolio, served at
+ * /portfolio (not linked from the main site). Vercel/Netlify rewrites handle
+ * production; this does the same for `vite` dev and `vite preview`.
+ */
+function portfolioRoutes(): Plugin {
+  const routes: Record<string, string> = {
+    '/portfolio': '/portfolio/index.html',
+    '/portfolio/': '/portfolio/index.html',
+    '/portfolio/deck': '/portfolio/deck.html',
+  }
+  const rewrite: Connect.NextHandleFunction = (req, _res, next) => {
+    const [pathname, query] = (req.url ?? '').split('?')
+    const target = routes[pathname]
+    if (target) req.url = query ? `${target}?${query}` : target
+    next()
+  }
+  return {
+    name: 'portfolio-routes',
+    configureServer: (server) => { server.middlewares.use(rewrite) },
+    configurePreviewServer: (server) => { server.middlewares.use(rewrite) },
+  }
+}
+
 export default defineConfig({
   plugins: [
+    portfolioRoutes(),
     react(),
     // Gzip compression
     viteCompression({
