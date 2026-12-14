@@ -11,10 +11,6 @@
             "destination": "/portfolio/index.html"
         },
         {
-            "source": "/portfolio/deck",
-            "destination": "/portfolio/deck.html"
-        },
-        {
             "source": "/(.*)",
             "destination": "/index.html"
         }

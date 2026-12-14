@@ -79,20 +79,6 @@ const websitesData = [
     highlights: ["Curated international packages", "Dynamic testimonial showcase", "Direct travel consultant connect"]
   },
   {
-    id: "web-wetrek",
-    title: "We Trek India",
-    tagline: "Adventure Tourism & Trekking Partner",
-    url: "https://wetrekindia.com/",
-    category: "websites",
-    badge: "Adventure Travel",
-    badgeColor: "emerald",
-    industry: "Experiential Tourism",
-    techStack: ["Custom Booking Engine", "Altitude Mapping UI", "Gear Checklist Hub", "Payment Gateway"],
-    icon: "fa-solid fa-mountain",
-    description: "Experiential trekking and adventure portal featuring Himalayan expeditions, Western Ghats trails, altitude preparation guides, and group departure booking workflows.",
-    highlights: ["Day-by-day itinerary breakdown", "Safety & fitness guidelines", "Group departures calendar"]
-  },
-  {
     id: "web-srisaibags",
     title: "Sri Sai Bags",
     tagline: "Eco-Friendly Bags & Custom Packaging",

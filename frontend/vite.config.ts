@@ -17,7 +17,6 @@ function portfolioRoutes(): Plugin {
   const routes: Record<string, string> = {
     '/portfolio': '/portfolio/index.html',
     '/portfolio/': '/portfolio/index.html',
-    '/portfolio/deck': '/portfolio/deck.html',
   }
   const rewrite: Connect.NextHandleFunction = (req, _res, next) => {
     const [pathname, query] = (req.url ?? '').split('?')
