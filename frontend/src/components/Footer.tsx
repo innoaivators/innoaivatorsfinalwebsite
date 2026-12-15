@@ -5,7 +5,8 @@ import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { CONTACT_INFO, NAV_LINKS, SERVICE_LINKS, SOCIAL_LINKS } from '../config/constants';
 import { LiveClock } from './ui/LiveClock';
 import { LineReveal } from './ui/Reveal';
-import { BrandText, LogoMark } from './ui/Brand';
+import { LogoMark } from './ui/Brand';
+import { DotWordmark } from './ui/DotWordmark';
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
@@ -101,11 +102,9 @@ export function Footer() {
         </FooterCol>
       </div>
 
-      {/* Giant wordmark — the i's carry the red figure */}
-      <div className="pointer-events-none select-none px-3 md:px-6" aria-hidden>
-        <p className="display whitespace-nowrap text-center text-[17.5vw] leading-[0.8] text-fg/[0.08]">
-          <BrandText text="innoaivators" />
-        </p>
+      {/* Giant wordmark built from dots — scatters away from the pointer, springs back */}
+      <div className="select-none px-3 md:px-6" aria-hidden>
+        <DotWordmark className="cursor-crosshair touch-pan-y" />
       </div>
 
       {/* Bottom bar */}

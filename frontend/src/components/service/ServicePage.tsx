@@ -106,7 +106,7 @@ function Hero({ data, number }: { data: ServicePageData; number: string }) {
           animate={{ opacity: 1, rotate: 0, y: 0 }}
           transition={{ delay: 0.4, duration: 1.2, ease: EASE }}
         >
-          <Monitor withFigure className="ml-[14%]">
+          <Monitor>
             <LazyLottie
               animationPath={data.animation}
               priority

@@ -3,16 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
-import { SERVICES_DATA } from '../../config/constants';
+import { SERVICES_DATA, SERVICE_TAGS as TAGS } from '../../config/constants';
 import { LineReveal, SectionLabel } from '../ui/Reveal';
-
-const TAGS: Record<string, string[]> = {
-  'Web Development': ['react', 'next.js', 'cms', 'e-commerce'],
-  'App Development': ['ios', 'android', 'flutter', 'react native'],
-  'IoT Development': ['sensors', 'firmware', 'dashboards', 'edge'],
-  'AI Automations': ['agents', 'llm workflows', 'chatbots', 'rpa'],
-  'Digital Marketing': ['seo', 'performance', 'social', 'content'],
-};
 
 export function ServicesSection() {
   const [active, setActive] = useState<number | null>(null);

@@ -3,22 +3,18 @@ import { useEffect, useState, type ReactNode } from 'react';
 /**
  * The computer from the logo, drawn in CSS: a thick ink-outlined screen,
  * tilted, with a dashed keyboard beneath. Children render on the screen.
- * Optionally the red figure (the logo's "i") stands beside it, typing.
  */
 export function Monitor({
   children,
   className = '',
-  withFigure = false,
   tilt = -6,
 }: {
   children: ReactNode;
   className?: string;
-  withFigure?: boolean;
   tilt?: number;
 }) {
   return (
     <div className={`relative ${className}`}>
-      {withFigure && <Figure className="absolute -left-[22%] bottom-[2%] h-[78%]" />}
       <div style={{ transform: `perspective(1200px) rotateY(${tilt * 2}deg) rotate(${tilt / 2}deg)` }}>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6%/8%] border-[6px] border-ink bg-white shadow-[12px_12px_0_0_rgba(13,13,13,0.9)] md:border-[8px]">
           {children}
@@ -35,21 +31,6 @@ export function Monitor({
         </div>
       </div>
     </div>
-  );
-}
-
-/** The red figure from the logo, simplified: head + leaning body + arm. */
-export function Figure({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 60 120" className={className} aria-hidden>
-      <circle cx="22" cy="14" r="11" fill="#E02424" />
-      <path
-        d="M14 32 C 22 30, 30 34, 32 44 L 52 58 C 56 61, 53 67, 48 65 L 33 57 L 32 112 C 32 118, 18 118, 18 112 L 16 70 C 12 60, 8 40, 14 32 Z"
-        fill="#E02424"
-        style={{ transformOrigin: '24px 60px', animation: 'figure-lean 0.8s ease-in-out infinite' }}
-        className="will-change-transform"
-      />
-    </svg>
   );
 }
 

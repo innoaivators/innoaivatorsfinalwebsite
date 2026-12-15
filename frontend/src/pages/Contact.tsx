@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { LineReveal } from '../components/ui/Reveal';
 import { LiveClock } from '../components/ui/LiveClock';
-import { Figure, Monitor } from '../components/ui/Monitor';
+import { Monitor } from '../components/ui/Monitor';
 import { CONTACT_INFO } from '../config/constants';
 
 const EASE = [0.7, 0, 0.2, 1] as const;
@@ -176,8 +176,8 @@ export function Contact() {
                 </li>
               </ul>
 
-              <div className="mt-8 flex items-center gap-4 rounded-2xl bg-fg/5 p-5">
-                <Figure className="h-14 w-auto shrink-0" />
+              <div className="mt-8 flex items-center gap-3.5 rounded-2xl bg-fg/5 p-5">
+                <span className="h-2.5 w-2.5 shrink-0 animate-blink rounded-full bg-signal" aria-hidden />
                 <p className="text-sm text-muted">
                   It&apos;s <LiveClock className="font-medium text-fg" /> in Madurai. Someone from the team will pick up your
                   message.
@@ -389,7 +389,7 @@ export function Contact() {
             className="theme-light fixed inset-0 z-[120] flex items-center justify-center p-6"
           >
             <div className="w-full max-w-sm text-center">
-              <Monitor withFigure tilt={-4} className="ml-[18%] w-[70%]">
+              <Monitor tilt={-4} className="mx-auto w-[72%]">
                 <div className="flex h-full items-center justify-center bg-white">
                   <span className="flex gap-2">
                     {[0, 1, 2].map((i) => (

@@ -6,7 +6,6 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown, Sparkles, X } from 'lucid
 import posterImg from '../assets/internship-poster.jpg';
 import { OPEN_INTERNSHIP_EVENT } from '../lib/internship';
 import { BrandText, Wordmark } from './ui/Brand';
-import { Figure } from './ui/Monitor';
 
 const EASE = [0.7, 0, 0.2, 1] as const;
 const SESSION_SEEN_KEY = 'inno-internship-seen';
@@ -71,7 +70,7 @@ export function InternshipPopup() {
 
     const alreadyPreloaded = Boolean(sessionStorage.getItem(PRELOADED_KEY));
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const delay = alreadyPreloaded || reduced ? 2200 : 4400;
+    const delay = alreadyPreloaded || reduced ? 2200 : 6000; // wait for the ~4s dot splash to finish
 
     const timer = window.setTimeout(() => {
       sessionStorage.setItem(SESSION_SEEN_KEY, '1');
@@ -327,12 +326,9 @@ export function InternshipPopup() {
                     transition={{ duration: 0.4, ease: EASE }}
                     className="my-auto flex flex-col items-start py-6"
                   >
-                    <div className="flex items-center gap-4">
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-signal text-white">
-                        <Check className="h-8 w-8" strokeWidth={3} />
-                      </span>
-                      <Figure className="h-16 w-auto" />
-                    </div>
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-signal text-white">
+                      <Check className="h-8 w-8" strokeWidth={3} />
+                    </span>
                     <h3 className="display mt-6 text-5xl text-ink md:text-6xl">
                       seat <span className="accent-serif text-signal">requested!</span>
                     </h3>

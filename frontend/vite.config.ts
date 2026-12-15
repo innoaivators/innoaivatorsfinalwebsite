@@ -109,6 +109,10 @@ export default defineConfig({
             if (id.includes('ThreeDScrollTrigger')) {
               return 'component-scroll';
             }
+            // three.js splash: keep separate so three is fetched only when the splash plays
+            if (id.includes('DotSplashScene')) {
+              return 'component-splash';
+            }
             return 'components';
           }
 

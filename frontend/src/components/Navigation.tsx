@@ -72,28 +72,18 @@ export function Navigation() {
           }`}
         />
         <div
-          className={`mx-auto grid grid-cols-2 items-center gap-4 px-5 transition-[padding] duration-500 md:px-10 lg:grid-cols-3 ${
-            scrolled ? 'py-3' : 'py-5'
+          className={`mx-auto flex items-center justify-between gap-4 px-5 transition-[padding] duration-500 md:px-10 ${
+            scrolled ? 'py-2.5' : 'py-4'
           }`}
         >
-          <Link to="/" aria-label="Innoaivators home" className="flex items-center gap-3 justify-self-start">
+          <Link to="/" aria-label="Innoaivators home" className="flex items-center gap-3">
             <span className={`transition-opacity duration-300 ${open ? 'opacity-0' : 'opacity-100'}`}>
               <LogoMark className="h-10 w-auto md:h-11" />
             </span>
             <Wordmark className="text-xl md:text-2xl" />
           </Link>
 
-          <div className="hidden items-center justify-center gap-6 lg:flex">
-            <span className="label flex items-center gap-2 text-fg">
-              <span className="h-1.5 w-1.5 animate-blink rounded-full bg-accent" />
-              booking q1 — 2027
-            </span>
-            <span className="label">
-              madurai, in · <LiveClock className="text-fg" />
-            </span>
-          </div>
-
-          <div className="flex items-center justify-self-end gap-3">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={openInternshipPopup}

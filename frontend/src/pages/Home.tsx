@@ -9,7 +9,7 @@ import { Marquee } from '../components/ui/Marquee';
 // Lazy load below-the-fold sections
 const WhatWeDoSection = React.lazy(() => import('../components/home/WhatWeDoSection').then(m => ({ default: m.WhatWeDoSection })));
 const StatsSection = React.lazy(() => import('../components/home/StatsSection').then(m => ({ default: m.StatsSection })));
-const ServicesSection = React.lazy(() => import('../components/home/ServicesSection').then(m => ({ default: m.ServicesSection })));
+const ServiceShapesSection = React.lazy(() => import('../components/home/ServiceShapesSection').then(m => ({ default: m.ServiceShapesSection })));
 const WhyChooseUsSection = React.lazy(() => import('../components/home/WhyChooseUsSection').then(m => ({ default: m.WhyChooseUsSection })));
 const TestimonialsSection = React.lazy(() => import('../components/home/TestimonialsSection').then(m => ({ default: m.TestimonialsSection })));
 
@@ -51,7 +51,7 @@ export function Home() {
 
       <Suspense fallback={<div className="h-20" />}>
         <WhatWeDoSection />
-        <ServicesSection />
+        <ServiceShapesSection />
         <StatsSection />
         <WhyChooseUsSection />
         <ClientCarousel />

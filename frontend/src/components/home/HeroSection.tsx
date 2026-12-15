@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
@@ -7,51 +7,8 @@ import { DotField } from '../ui/DotField';
 import { LineReveal } from '../ui/Reveal';
 import { BrandText } from '../ui/Brand';
 import { Monitor, TypingTerminal } from '../ui/Monitor';
-import { CONTACT_INFO } from '../../config/constants';
 
 const EASE = [0.7, 0, 0.2, 1] as const;
-
-/** Live pointer readout, in the spirit of a technical HUD. Updates via ref + rAF with zero React re-renders. */
-function PointerReadout() {
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    let raf = 0;
-    let nextX = 0;
-    let nextY = 0;
-    let lastX = -1;
-    let lastY = -1;
-
-    const flush = () => {
-      raf = 0;
-      if (nextX !== lastX || nextY !== lastY) {
-        lastX = nextX;
-        lastY = nextY;
-        if (ref.current) {
-          ref.current.textContent = `x ${String(nextX).padStart(4, '0')} · y ${String(nextY).padStart(4, '0')}`;
-        }
-      }
-    };
-
-    const onMove = (e: PointerEvent) => {
-      nextX = Math.max(0, Math.round(e.clientX));
-      nextY = Math.max(0, Math.round(e.clientY));
-      if (!raf) raf = requestAnimationFrame(flush);
-    };
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener('pointermove', onMove);
-    };
-  }, []);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      x 0000 · y 0000
-    </span>
-  );
-}
 
 /** Circular rotating text badge with an arrow in the middle. */
 function ScrollBadge() {
@@ -86,35 +43,20 @@ export function HeroSection() {
   const monitorY = useTransform(scrollYProgress, [0, 1], ['0%', '-40%']);
 
   return (
-    <section ref={ref} className="relative flex min-h-[100svh] flex-col overflow-hidden">
+    <section ref={ref} className="relative flex min-h-[min(92svh,780px)] flex-col overflow-hidden">
       <div className="absolute inset-0">
         <DotField />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgb(var(--bg))_78%)]" />
       </div>
 
-      <motion.div style={{ y, opacity }} className="relative z-10 flex flex-1 flex-col px-5 pb-8 pt-28 md:px-10 md:pt-32">
-        {/* Meta row */}
-        <motion.div
-          className="grid grid-cols-2 gap-4 border-b border-fg/15 pb-4 md:grid-cols-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 1 }}
-        >
-          <span className="label text-fg">(00) — ai &amp; digital studio</span>
-          <span className="label hidden md:block">human ideas · machine precision</span>
-          <span className="label hidden md:block">{CONTACT_INFO.coords}</span>
-          <span className="label hidden text-right md:block">
-            <PointerReadout />
-          </span>
-        </motion.div>
-
+      <motion.div style={{ y, opacity }} className="relative z-10 flex flex-1 flex-col px-5 pb-6 pt-20 md:px-10 md:pb-8 md:pt-24">
         {/* Headline + the logo's computer */}
-        <div className="relative flex flex-1 flex-col justify-center py-8">
+        <div className="relative flex flex-1 flex-col justify-center py-3 md:py-4">
           <LineReveal
             as="h1"
             immediate
             delay={0.2}
-            className="display relative z-10 text-[18vw] md:text-[min(14vw,18.5vh)] lg:pr-[31vw]"
+            className="display relative z-10 text-[18vw] md:text-[min(14vw,18.5vh)] lg:pr-[28vw]"
             lines={[
               <span key="a">
                 <BrandText text="innovate," />
@@ -128,14 +70,14 @@ export function HeroSection() {
             ]}
           />
 
-          <div className="pointer-events-none absolute right-[2vw] top-1/2 hidden w-[21vw] max-w-[360px] -translate-y-1/2 lg:block">
+          <div className="pointer-events-none absolute right-[2vw] top-1/2 hidden w-[22vw] max-w-[380px] -translate-y-1/2 lg:block">
             <motion.div style={{ y: monitorY }}>
               <motion.div
                 initial={{ opacity: 0, rotate: 8, y: 40 }}
                 animate={{ opacity: 1, rotate: 0, y: 0 }}
                 transition={{ delay: 0.7, duration: 1.2, ease: EASE }}
               >
-                <Monitor withFigure>
+                <Monitor>
                   <TypingTerminal />
                 </Monitor>
               </motion.div>
@@ -164,20 +106,6 @@ export function HeroSection() {
                 <span>see services</span>
               </a>
             </div>
-          </motion.div>
-
-          <motion.div
-            className="hidden md:col-span-4 md:col-start-7 md:block"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.1, duration: 1 }}
-          >
-            <ul className="label space-y-1.5">
-              <li>01 · ai automation &amp; agents</li>
-              <li>02 · web &amp; app engineering</li>
-              <li>03 · iot &amp; connected things</li>
-              <li>04 · growth &amp; digital marketing</li>
-            </ul>
           </motion.div>
 
           <motion.div

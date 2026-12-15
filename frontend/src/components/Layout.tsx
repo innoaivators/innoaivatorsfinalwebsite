@@ -7,7 +7,7 @@ import { Preloader } from './ui/Preloader';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="theme-light flex min-h-screen flex-col overflow-x-hidden">
+    <div className="theme-light flex min-h-screen flex-col overflow-x-clip">
       <Preloader />
       <Cursor />
       <InternshipPopup />

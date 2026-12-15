@@ -38,6 +38,15 @@ export const ALL_NAV_ITEMS = [
     ...SERVICE_LINKS
 ];
 
+// Short skill tags per service (home services list + scroll morph)
+export const SERVICE_TAGS: Record<string, string[]> = {
+    'Web Development': ['react', 'next.js', 'cms', 'e-commerce'],
+    'App Development': ['ios', 'android', 'flutter', 'react native'],
+    'IoT Development': ['sensors', 'firmware', 'dashboards', 'edge'],
+    'AI Automations': ['agents', 'llm workflows', 'chatbots', 'rpa'],
+    'Digital Marketing': ['seo', 'performance', 'social', 'content'],
+};
+
 // Home Page Data
 export const SERVICES_DATA = [
     {
