@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { Layout } from './components/Layout';
 import { ScrollToTop } from './components/ScrollToTop';
+import { PageTransition } from './components/ui/PageTransition';
 
 // Lazy load pages for performance optimization
 const Home = React.lazy(() => import('./pages/Home').then(module => ({ default: module.Home })));
@@ -26,6 +27,7 @@ export function AppRouter() {
     <HelmetProvider>
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToTop />
+        <PageTransition />
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Layout><Home /></Layout>} />

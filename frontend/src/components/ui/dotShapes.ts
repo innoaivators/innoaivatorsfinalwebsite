@@ -177,6 +177,11 @@ function sampleShape(draw: Draw, count: number): ShapePoints {
   return { xy, red, step: step / S };
 }
 
+/** One service icon (index into SERVICE_SHAPES) as `count` dots. */
+export function buildServiceShape(index: number, count: number): ShapePoints {
+  return sampleShape(SERVICE_SHAPES[index], count);
+}
+
 export function buildServiceShapes(count: number): ShapePoints[] {
   return SERVICE_SHAPES.map((d) => sampleShape(d, count));
 }
